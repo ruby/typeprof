@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796019940762,
+  "lastUpdate": 1796019940914,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -2577,6 +2577,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/43c5d876bff135572527074a9d440470442dfee1"
         },
         "date": 1796013391901,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.68,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 87.95,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 35.93,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 46.96,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "pvcresin0730@gmail.com",
+            "name": "pvcresin",
+            "username": "pvcresin"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "49ead50167bbe15f2fbda393f897c9e45da53f43",
+          "message": "Support global variable aliases (#503)\n\n`alias $new $old` was ignored, so `$new` was always untyped. Connect\nthe two global variables in both directions so that they share types.",
+          "timestamp": "2026-11-30T15:23:47+09:00",
+          "tree_id": "b6076443d7f505ec9257e4fb9a899296a5449fd3",
+          "url": "https://github.com/ruby/typeprof/commit/49ead50167bbe15f2fbda393f897c9e45da53f43"
+        },
+        "date": 1796019940890,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
