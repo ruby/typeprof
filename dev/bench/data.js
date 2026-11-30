@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796013391742,
+  "lastUpdate": 1796013391923,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -2489,6 +2489,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/3471536494117219114c20814549f7665302b3e1"
         },
         "date": 1793423741532,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.68,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 87.95,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 35.93,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 46.96,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "pvcresin0730@gmail.com",
+            "name": "pvcresin",
+            "username": "pvcresin"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "43c5d876bff135572527074a9d440470442dfee1",
+          "message": "Show a tuple as an Array when elements are pushed to it (#502)\n\n`result = []; arr.each {|x| result << x }; result` was shown as `[]`\nbecause the pushed types only went to the unified element of the tuple.\nShow it as `Array[...]` when the unified element has a type that comes\nfrom none of the tuple elements.",
+          "timestamp": "2026-11-30T13:32:30+09:00",
+          "tree_id": "60da37ce2de05cf7b008da4dcb314eb11314aeda",
+          "url": "https://github.com/ruby/typeprof/commit/43c5d876bff135572527074a9d440470442dfee1"
+        },
+        "date": 1796013391901,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
