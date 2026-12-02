@@ -431,7 +431,7 @@ module TypeProf::Core
         end&.static_cpath
 
       return cpath.join("::") unless scope_cpath
-      return cpath.join("::") unless cpath[0, scope_cpath.size] == scope_cpath
+      return "::#{ cpath.join("::") }" unless cpath[0, scope_cpath.size] == scope_cpath
 
       rel_cpath = cpath.drop(scope_cpath.size)
       rel_cpath.empty? ? cpath.join("::") : rel_cpath.join("::")
