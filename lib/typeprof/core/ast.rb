@@ -412,8 +412,8 @@ module TypeProf::Core
           names << raw_node.name
           break
         when :constant_path_node, :constant_path_target_node
+          names << raw_node.name
           if raw_node.parent
-            names << raw_node.name
             raw_node = raw_node.parent
           else
             return names.reverse

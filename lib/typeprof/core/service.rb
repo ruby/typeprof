@@ -431,10 +431,9 @@ module TypeProf::Core
         end&.static_cpath
 
       return cpath.join("::") unless scope_cpath
-      return cpath.join("::") unless cpath[0, scope_cpath.size] == scope_cpath
+      return "::#{ cpath.join("::") }" unless cpath.size > scope_cpath.size && cpath[0, scope_cpath.size] == scope_cpath
 
-      rel_cpath = cpath.drop(scope_cpath.size)
-      rel_cpath.empty? ? cpath.join("::") : rel_cpath.join("::")
+      cpath.drop(scope_cpath.size).join("::")
     end
 
     def format_superclass_path(node, superclass)
@@ -483,7 +482,8 @@ module TypeProf::Core
           end
         when AST::ClassNode, AST::SingletonClassNode, AST::StructNewNode
           if node.static_cpath
-            next if stack.any? { node.is_a?(AST::SingletonClassNode) && (_1.is_a?(AST::ClassNode) || _1.is_a?(AST::ModuleNode)) && node.static_cpath == _1.static_cpath }
+            scope = stack.last
+            next if node.is_a?(AST::SingletonClassNode) && (scope.is_a?(AST::ClassNode) || scope.is_a?(AST::ModuleNode)) && node.static_cpath == scope.static_cpath
 
             if event == :enter
               s = "class #{ format_declared_const_path(node.static_cpath, stack) }"
