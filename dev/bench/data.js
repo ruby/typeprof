@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796049034095,
+  "lastUpdate": 1796521039580,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -1363,6 +1363,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 64.35,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "pvcresin0730@gmail.com",
+            "name": "pvcresin",
+            "username": "pvcresin"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "9e149e7fa09e101bc51464f2a9b2699b6b235efc",
+          "message": "Add more known issue scenarios (#505)",
+          "timestamp": "2026-12-06T10:34:40+09:00",
+          "tree_id": "c600d218ab819b7e28ef6e8d2d57440dceed4314",
+          "url": "https://github.com/ruby/typeprof/commit/9e149e7fa09e101bc51464f2a9b2699b6b235efc"
+        },
+        "date": 1796521039169,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 4.84,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 3.74,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 29.66,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 76.41,
             "unit": "s"
           }
         ]
