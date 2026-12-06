@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796521039580,
+  "lastUpdate": 1796521039794,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -2753,6 +2753,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/86fc2b79915d37be829e05e6e1fdfd37208f09b5"
         },
         "date": 1796049034065,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.68,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 87.95,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 35.93,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 46.96,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "pvcresin0730@gmail.com",
+            "name": "pvcresin",
+            "username": "pvcresin"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "9e149e7fa09e101bc51464f2a9b2699b6b235efc",
+          "message": "Add more known issue scenarios (#505)",
+          "timestamp": "2026-12-06T10:34:40+09:00",
+          "tree_id": "c600d218ab819b7e28ef6e8d2d57440dceed4314",
+          "url": "https://github.com/ruby/typeprof/commit/9e149e7fa09e101bc51464f2a9b2699b6b235efc"
+        },
+        "date": 1796521039763,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
