@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796522486742,
+  "lastUpdate": 1796522486918,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -2841,6 +2841,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/9e149e7fa09e101bc51464f2a9b2699b6b235efc"
         },
         "date": 1796521039763,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.68,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 87.95,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 35.93,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 46.96,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "150266136+nbifrye@users.noreply.github.com",
+            "name": "nbifrye",
+            "username": "nbifrye"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "cec8b8dcca3bdedf073b21d5219fc22ca7674054",
+          "message": "Support absolute constant paths like class ::Foo (#507)",
+          "timestamp": "2026-12-06T10:59:16+09:00",
+          "tree_id": "1f9dd6e357c9306097f621d4dbbc4a58b6e432d3",
+          "url": "https://github.com/ruby/typeprof/commit/cec8b8dcca3bdedf073b21d5219fc22ca7674054"
+        },
+        "date": 1796522486896,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
