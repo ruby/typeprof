@@ -193,3 +193,24 @@ module M
     end
   end
 end
+
+## update
+module M
+  class Bar
+  end
+
+  class ::Bar < Bar
+    def bar = 1
+  end
+end
+
+## assert
+module M
+  class Bar
+  end
+  class ::Bar < M::Bar
+    def bar: -> Integer
+  end
+end
+
+## diagnostics

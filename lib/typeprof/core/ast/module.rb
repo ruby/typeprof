@@ -96,11 +96,11 @@ module TypeProf::Core
         if raw_superclass
           # In Ruby, the superclass expression is evaluated before the class constant
           # is created. When the superclass is a bare constant with the same name as
-          # the class being defined (e.g., `class Foo < Foo` inside a module), use the
-          # outer scope to avoid resolving to the class itself.
+          # the class being defined in the current scope (e.g., `class Foo < Foo`
+          # inside a module), use the outer scope to avoid resolving to the class itself.
           if @static_cpath && lenv.cref.outer &&
              raw_superclass.type == :constant_read_node &&
-             raw_superclass.name == @static_cpath.last
+             @static_cpath == lenv.cref.cpath + [raw_superclass.name]
             slenv = LocalEnv.new(lenv.file_context, lenv.cref.outer, {}, [])
             @superclass_cpath = AST.create_node(raw_superclass, slenv)
           else
