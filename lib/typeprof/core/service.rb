@@ -425,7 +425,7 @@ module TypeProf::Core
     def format_declared_const_path(cpath, stack)
       scope_cpath =
         stack.reverse_each.find do |entry|
-          (entry.is_a?(AST::ClassNode) || entry.is_a?(AST::ModuleNode)) &&
+          (entry.is_a?(AST::ModuleBaseNode) || entry.is_a?(AST::StructNewNode)) &&
             entry.static_cpath &&
             !entry.static_cpath.empty?
         end&.static_cpath
