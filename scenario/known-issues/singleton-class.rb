@@ -4,10 +4,12 @@ class << k
   def foo = :ok
 end
 
-## assert
+## expected
 class Time
   def self.foo: -> :ok
 end
+
+## assert
 
 ## update
 class Foo
@@ -16,6 +18,11 @@ class Foo
   end
 end
 
+## expected
+class Foo
+end
+
 ## assert
 class Foo
+  def self.bar: -> :ok
 end

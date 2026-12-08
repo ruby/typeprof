@@ -3,7 +3,7 @@ class Point < Struct.new(:x, :y)
 end
 Point.new(1, "hello").x
 
-## assert
+## expected
 class Point < Struct[untyped]
   def x: -> Integer
   def y: -> String
@@ -11,4 +11,8 @@ class Point < Struct[untyped]
   def y=: (untyped) -> untyped
   def initialize: (Integer, String) -> void
   def self.[]: (Integer, String) -> Point
+end
+
+## assert
+class Point
 end
