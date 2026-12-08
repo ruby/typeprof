@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796742813773,
+  "lastUpdate": 1796742813953,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -2929,6 +2929,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/cec8b8dcca3bdedf073b21d5219fc22ca7674054"
         },
         "date": 1796522486896,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.68,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 87.95,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 35.93,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 46.96,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "150266136+nbifrye@users.noreply.github.com",
+            "name": "nbifrye",
+            "username": "nbifrye"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "36c342851c6741719aa6fb089a08eea05e129a0b",
+          "message": "Fix remaining cases of absolute constant paths (#508)\n\n* Show nested declarations relative to singleton classes and Struct.new\n\n* Resolve the superclass of class ::Foo < Foo in the lexical scope\n\n* Remove the resolved known issue scenario for absolute constant paths",
+          "timestamp": "2026-12-09T00:11:12+09:00",
+          "tree_id": "2a56fab289373be92ccab28185dd44e5a7f77d97",
+          "url": "https://github.com/ruby/typeprof/commit/36c342851c6741719aa6fb089a08eea05e129a0b"
+        },
+        "date": 1796742813926,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
