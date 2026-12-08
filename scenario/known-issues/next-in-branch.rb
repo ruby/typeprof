@@ -13,9 +13,14 @@ end
 
 foo(0)
 
-## assert
+## expected
 class Object
   def foo: (Integer) -> String?
+end
+
+## assert
+class Object
+  def foo: (Integer) -> nil
 end
 
 ## update
@@ -30,7 +35,12 @@ def foo
   found
 end
 
-## assert
+## expected
 class Object
   def foo: -> :hit?
+end
+
+## assert
+class Object
+  def foo: -> nil
 end

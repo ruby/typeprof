@@ -7,7 +7,12 @@ end
 ## update: test.rb
 def check = foo("str")
 
-## assert: test.rb
+## expected
 class Object
   def check: -> Integer
+end
+
+## assert: test.rb
+class Object
+  def check: -> (Integer | String)
 end

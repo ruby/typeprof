@@ -9,8 +9,14 @@ def total(**opts)
   1
 end
 
-## assert
+## expected
 class Object
   def greet: (name: String, ?age: Integer) -> String
   def total: (**Integer) -> Integer
+end
+
+## assert
+class Object
+  def greet: (name: untyped, ?age: Integer) -> String
+  def total: (**untyped) -> Integer
 end

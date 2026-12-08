@@ -7,8 +7,12 @@ end
 C.new.hello
 C.new.double(1)
 
-## assert
+## expected
 class C
   def hello: -> String
   def double: (Integer) -> Integer
+end
+
+## assert
+class C
 end

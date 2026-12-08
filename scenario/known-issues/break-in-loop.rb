@@ -14,10 +14,16 @@ def foo
   end
 end
 
-## assert: test.rb
+## expected
 class Object
   def bar: { () -> (:a | :c) } -> nil
   def foo: -> nil
+end
+
+## assert: test.rb
+class Object
+  def bar: { () -> untyped } -> nil
+  def foo: -> (:a | :c)?
 end
 
 ## update: test.rb
@@ -27,7 +33,12 @@ def foo
   end
 end
 
-## assert: test.rb
+## expected
 class Object
   def foo: -> :a
+end
+
+## assert: test.rb
+class Object
+  def foo: -> nil
 end

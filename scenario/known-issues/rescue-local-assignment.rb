@@ -9,9 +9,14 @@ def foo
   x
 end
 
-## assert
+## expected
 class Object
   def foo: -> (:rescue | :start)
+end
+
+## assert
+class Object
+  def foo: -> :rescue
 end
 
 ## update
@@ -27,9 +32,14 @@ def foo
   x
 end
 
-## assert
+## expected
 class Object
   def foo: -> (:else | :rescue)
+end
+
+## assert
+class Object
+  def foo: -> :else
 end
 
 ## update
@@ -43,7 +53,12 @@ def foo
   e
 end
 
-## assert
+## expected
 class Object
   def foo: -> (:before | ArgumentError)
+end
+
+## assert
+class Object
+  def foo: -> ArgumentError
 end

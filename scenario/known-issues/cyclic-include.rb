@@ -15,6 +15,9 @@ class C
   def foo = bar
 end
 
+## raises
+SystemStackError
+
 ## assert
 module A
 end
