@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796522486918,
+  "lastUpdate": 1796742813773,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -1451,6 +1451,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 60.64,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "150266136+nbifrye@users.noreply.github.com",
+            "name": "nbifrye",
+            "username": "nbifrye"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "36c342851c6741719aa6fb089a08eea05e129a0b",
+          "message": "Fix remaining cases of absolute constant paths (#508)\n\n* Show nested declarations relative to singleton classes and Struct.new\n\n* Resolve the superclass of class ::Foo < Foo in the lexical scope\n\n* Remove the resolved known issue scenario for absolute constant paths",
+          "timestamp": "2026-12-09T00:11:12+09:00",
+          "tree_id": "2a56fab289373be92ccab28185dd44e5a7f77d97",
+          "url": "https://github.com/ruby/typeprof/commit/36c342851c6741719aa6fb089a08eea05e129a0b"
+        },
+        "date": 1796742813190,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 3.97,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 3.37,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 24.61,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 65.35,
             "unit": "s"
           }
         ]
