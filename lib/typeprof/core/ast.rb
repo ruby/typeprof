@@ -296,8 +296,10 @@ module TypeProf::Core
             return IncludeMetaNode.new(raw_node, lenv)
           when :extend
             return ExtendMetaNode.new(raw_node, lenv)
-          when :attr_reader
-            return AttrReaderMetaNode.new(raw_node, lenv)
+          when :attr_reader, :attr
+            if raw_node.arguments
+              return AttrReaderMetaNode.new(raw_node, lenv)
+            end
           when :attr_writer
             return AttrWriterMetaNode.new(raw_node, lenv)
           when :attr_accessor
