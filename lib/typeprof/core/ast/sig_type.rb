@@ -871,7 +871,7 @@ module TypeProf::Core
 
       def show
         field_strs = @keys.zip(@vals).map do |key, val_node|
-          "#{ key }: #{ val_node.show }"
+          Type.show_record_field(key, val_node.show)
         end
         "{ #{ field_strs.join(", ") } }"
       end

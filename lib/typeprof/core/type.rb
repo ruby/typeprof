@@ -15,6 +15,14 @@ module TypeProf::Core
       s.start_with?("Array[") && s.end_with?("]") ? s[6..-2] || raise : s
     end
 
+    def self.show_record_field(key, val_str)
+      if key.is_a?(::Symbol) && key.match?(/\A[A-Za-z_][A-Za-z_0-9]*\z/)
+        "#{ key }: #{ val_str }"
+      else
+        "#{ key.inspect } => #{ val_str }"
+      end
+    end
+
     def self.extract_hash_value_type(s)
       begin
         type = RBS::Parser.parse_type(s)
@@ -311,7 +319,7 @@ module TypeProf::Core
 
       def show
         field_strs = @fields.map do |key, val_vtx|
-          "#{ key }: #{ Type.strip_parens(val_vtx.show) }"
+          Type.show_record_field(key, Type.strip_parens(val_vtx.show))
         end
         "{ #{ field_strs.join(", ") } }"
       end
