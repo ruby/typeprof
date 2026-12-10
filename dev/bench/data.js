@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796900922299,
+  "lastUpdate": 1796900922523,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -3017,6 +3017,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/36c342851c6741719aa6fb089a08eea05e129a0b"
         },
         "date": 1796742813926,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.68,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 87.95,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 35.93,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 46.96,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "150266136+nbifrye@users.noreply.github.com",
+            "name": "nbifrye",
+            "username": "nbifrye"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "2ed68d07910420e82fd33881872f0f8c8bf1d88a",
+          "message": "Support attr as an alias of attr_reader (#510)\n\nTreat `attr :name` the same as `attr_reader :name`, and move the\ncorresponding known issue scenario to the regular scenarios.",
+          "timestamp": "2026-12-10T20:05:57+09:00",
+          "tree_id": "9809b2391c03b94bde9559494469a4bad757c529",
+          "url": "https://github.com/ruby/typeprof/commit/2ed68d07910420e82fd33881872f0f8c8bf1d88a"
+        },
+        "date": 1796900922491,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
