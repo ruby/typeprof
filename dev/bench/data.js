@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797042498592,
+  "lastUpdate": 1797042498768,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -3105,6 +3105,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/2ed68d07910420e82fd33881872f0f8c8bf1d88a"
         },
         "date": 1796900922491,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.68,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 87.95,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 35.93,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 46.96,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "150266136+nbifrye@users.noreply.github.com",
+            "name": "nbifrye",
+            "username": "nbifrye"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "da93e948c7643edce3be78c529e0395fbc0d3cab",
+          "message": "Quote record keys that are not valid identifiers (#512)\n\nShow record fields with the `key => type` form unless the key is a\nsymbol that can be written as `key:`, as RBS does. This also keeps\nstring keys such as `\"name\"` from being shown as symbol keys. Move\nthe corresponding known issue scenarios to the regular scenarios.",
+          "timestamp": "2026-12-12T11:26:05+09:00",
+          "tree_id": "cd602def16c7a35dcd8371fb0ef72dadfbfdadde",
+          "url": "https://github.com/ruby/typeprof/commit/da93e948c7643edce3be78c529e0395fbc0d3cab"
+        },
+        "date": 1797042498747,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
