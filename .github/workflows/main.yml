@@ -43,6 +43,10 @@ jobs:
       run: |
         bundle exec rake TESTOPT=-v RUBYOPT="${{ matrix.rubyopt }}"
       if: ${{ !startsWith(matrix.ruby, 'truffle') }}
+    - name: Check that incremental updates match a fresh analysis
+      run: |
+        bundle exec ruby tool/incremental_check.rb
+      if: ${{ matrix.ruby == needs.ruby-versions.outputs.latest }}
     # Saved by the benchmark workflow on master; a cache saved here would only
     # be visible to re-runs of the same pull request.
     - uses: actions/cache/restore@v6
