@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797071831907,
+  "lastUpdate": 1797071832132,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -3193,6 +3193,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/da93e948c7643edce3be78c529e0395fbc0d3cab"
         },
         "date": 1797042498747,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.68,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 87.95,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 35.93,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 46.96,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "dcb7e5d57402842118243a452f3039abadd9cb15",
+          "message": "Add a CI check that incremental updates match a fresh analysis (#513)\n\nBugs that make an incremental update differ from a fresh analysis have\nbeen found only after they were merged, such as the one fixed in f3b635ad.\n\nThe existing ones are listed so that only new ones fail. A fixed one\nmust also be removed, so that it cannot come back unnoticed. This needs\nthe check to give the same result for the same code every time.",
+          "timestamp": "2026-12-12T19:34:35+09:00",
+          "tree_id": "9514a3fc98ae9ea9b1eb09ca97e37223a6972c0f",
+          "url": "https://github.com/ruby/typeprof/commit/dcb7e5d57402842118243a452f3039abadd9cb15"
+        },
+        "date": 1797071832099,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
