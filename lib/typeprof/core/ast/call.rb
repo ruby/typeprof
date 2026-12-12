@@ -150,7 +150,7 @@ module TypeProf::Core
     class CallBaseNode < Node
       DEFINE_METHOD_MIDS = [:define_method, :define_singleton_method].freeze
 
-      def initialize(raw_node, recv, mid, mid_code_range_loc, raw_args, last_arg, raw_block, lenv, forwarding_arguments: false)
+      def initialize(raw_node, recv, mid, mid_code_range_loc, raw_args, last_arg, raw_block, lenv, forwarding_arguments: false, attribute_write: false)
         super(raw_node, lenv)
 
         @recv = recv
@@ -167,6 +167,7 @@ module TypeProf::Core
         @safe_navigation = raw_node.respond_to?(:safe_navigation?) && raw_node.safe_navigation?
         @anonymous_block_forwarding = false
         @forwarding_arguments = forwarding_arguments
+        @attribute_write = attribute_write
 
         if raw_args
           args = []
@@ -215,10 +216,10 @@ module TypeProf::Core
       end
       attr_reader :positional_args, :splat_flags, :keyword_args
       attr_reader :block, :block_pass, :anonymous_block_forwarding
-      attr_reader :safe_navigation, :forwarding_arguments
+      attr_reader :safe_navigation, :forwarding_arguments, :attribute_write
 
       def subnodes = { recv:, positional_args:, keyword_args:, block:, block_pass: }
-      def attrs = { mid:, splat_flags:, yield:, safe_navigation:, anonymous_block_forwarding:, forwarding_arguments: }
+      def attrs = { mid:, splat_flags:, yield:, safe_navigation:, anonymous_block_forwarding:, forwarding_arguments:, attribute_write: }
 
       def install0(genv)
         recv = @recv ? @recv.install(genv) : @yield ? @lenv.get_var(:"*given_block") : @lenv.get_var(:"*self")
@@ -281,7 +282,10 @@ module TypeProf::Core
         end
         box = @changes.add_method_call_box(genv, recv, @mid, a_args, !@recv)
 
-        if @block && @block.break_vtx
+        if @attribute_write
+          ret = Vertex.new(self)
+          @changes.add_edge(genv, @positional_args.last.ret, ret)
+        elsif @block && @block.break_vtx
           ret = Vertex.new(self)
           @changes.add_edge(genv, box.ret, ret)
           @changes.add_edge(genv, @block.break_vtx, ret)
@@ -312,7 +316,7 @@ module TypeProf::Core
         mid = raw_node.name
         raw_args = raw_node.arguments
         raw_block = raw_node.block
-        super(raw_node, recv, mid, raw_node.message_loc, raw_args, nil, raw_block, lenv)
+        super(raw_node, recv, mid, raw_node.message_loc, raw_args, nil, raw_block, lenv, attribute_write: raw_node.attribute_write?)
       end
 
       def narrowings
@@ -405,7 +409,7 @@ module TypeProf::Core
         mid_code_range = nil
         raw_args = raw_node.arguments
         @rhs = rhs
-        super(raw_node, recv, mid, mid_code_range, raw_args, rhs, nil, lenv)
+        super(raw_node, recv, mid, mid_code_range, raw_args, rhs, nil, lenv, attribute_write: true)
       end
 
       attr_reader :rhs
@@ -424,7 +428,7 @@ module TypeProf::Core
         recv = AST.create_node(raw_node.receiver, lenv)
         mid = raw_node.is_a?(Prism::CallTargetNode) ? raw_node.name : raw_node.write_name
         @rhs = rhs
-        super(raw_node, recv, mid, raw_node.message_loc, nil, rhs, nil, lenv)
+        super(raw_node, recv, mid, raw_node.message_loc, nil, rhs, nil, lenv, attribute_write: true)
       end
 
       attr_reader :rhs
