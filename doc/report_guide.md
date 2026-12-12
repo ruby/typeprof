@@ -64,6 +64,57 @@ foo(1, 2)
 (5,0)-(5,3): wrong number of arguments (2 for 1)
 ```
 
+### Known issues
+
+Scenarios in [`scenario/known-issues/`](../scenario/known-issues/) describe behavior that TypeProf does not handle correctly yet. They are run as tests, so they record both the expected and the current behavior.
+
+Write the expected output in `## expected`, and the current output in the check directive (such as `## assert` or `## diagnostics`) that follows it:
+
+```ruby
+## update
+def foo
+  until true
+    break :a
+  end
+end
+
+## expected
+class Object
+  def foo: -> :a
+end
+
+## assert
+class Object
+  def foo: -> nil
+end
+```
+
+If a directive currently raises an exception, write `## raises` with the exception class after it:
+
+```ruby
+## update
+module A
+end
+
+module B
+  include A
+end
+
+module A
+  include B
+end
+
+class C
+  include A
+  def foo = bar
+end
+
+## raises
+SystemStackError
+```
+
+When the current output matches `## expected` or the exception is no longer raised, the test fails so that you notice the fix. Then remove `## expected` and `## raises`, and move the scenario out of `scenario/known-issues/`. `## expected` and `## raises` can only be used in `scenario/known-issues/`.
+
 ## Running a Scenario File
 
 Run a single scenario file:

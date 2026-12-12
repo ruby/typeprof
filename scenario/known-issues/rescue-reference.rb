@@ -5,9 +5,14 @@ rescue => e
   e
 end
 
-## assert
+## expected
 class Object
   def foo: -> (:normal | StandardError)
+end
+
+## assert
+class Object
+  def foo: -> :normal
 end
 
 ## update
@@ -19,8 +24,14 @@ rescue *ERRORS => e
   e
 end
 
-## assert
+## expected
 ERRORS: [singleton(ArgumentError), singleton(TypeError)]
 class Object
   def foo: -> (:normal | ArgumentError | TypeError)
+end
+
+## assert
+ERRORS: [singleton(ArgumentError), singleton(TypeError)]
+class Object
+  def foo: -> :normal
 end

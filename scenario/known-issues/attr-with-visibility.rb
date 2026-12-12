@@ -11,11 +11,17 @@ end
 
 Foo.new("foo").label
 
-## assert
+## expected
 class Foo
   def initialize: (String) -> void
   def name: -> String
   def label: -> String
+end
+
+## assert
+class Foo
+  def initialize: (String) -> void
+  def label: -> untyped
 end
 
 ## update
@@ -30,9 +36,14 @@ end
 foo = Foo.new(1)
 foo.count = 2
 
-## assert
+## expected
 class Foo
   def initialize: (Integer) -> void
   def count: -> Integer
   def count=: (Integer) -> Integer
+end
+
+## assert
+class Foo
+  def initialize: (Integer) -> void
 end

@@ -11,10 +11,20 @@ Foo = Struct.new(:foo) do
   end
 end
 
-## assert: test.rb
+## expected
 class Foo < Struct[untyped]
   def foo: -> untyped
   def foo?: -> bool
   private
   def not_foo?: -> bool
+end
+
+## assert: test.rb
+class Foo
+  def foo: -> untyped
+  def foo=: (untyped) -> untyped
+  def initialize: (?untyped) -> void
+  def self.[]: (?untyped) -> Foo
+  def foo?: -> untyped
+  def not_foo?: -> untyped
 end

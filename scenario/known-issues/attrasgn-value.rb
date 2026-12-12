@@ -19,7 +19,7 @@ def check_index_asgn
   c[:a] = 1
 end
 
-## assert
+## expected
 class C
   def foo=: (Integer) -> :ret
   def []=: (:a, Integer) -> :ret
@@ -27,4 +27,14 @@ end
 class Object
   def check_attrasgn: -> Integer
   def check_index_asgn: -> Integer
+end
+
+## assert
+class C
+  def foo=: (Integer) -> :ret
+  def []=: (:a, Integer) -> :ret
+end
+class Object
+  def check_attrasgn: -> :ret
+  def check_index_asgn: -> :ret
 end

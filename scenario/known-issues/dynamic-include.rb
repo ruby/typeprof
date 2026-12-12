@@ -5,5 +5,7 @@ class Foo
   include *[x] # should be warned
 end
 
-## diagnostics
+## expected
 should be warned
+
+## diagnostics

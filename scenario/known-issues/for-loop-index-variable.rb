@@ -12,8 +12,14 @@ def bar
   s
 end
 
-## assert
+## expected
 class Object
   def foo: -> Integer?
   def bar: -> String?
+end
+
+## assert
+class Object
+  def foo: -> nil
+  def bar: -> nil
 end

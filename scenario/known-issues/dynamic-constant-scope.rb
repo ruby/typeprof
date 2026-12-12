@@ -5,10 +5,16 @@ class Foo
   def self.foo = self::X
 end
 
-## assert
+## expected
 class Foo
   X: Integer
   def self.foo: -> Integer
+end
+
+## assert
+class Foo
+  X: Integer
+  def self.foo: -> untyped
 end
 
 ## update
@@ -20,8 +26,14 @@ end
 
 Foo.new.foo
 
-## assert
+## expected
 class Foo
   X: Integer
   def foo: -> Integer
+end
+
+## assert
+class Foo
+  X: Integer
+  def foo: -> untyped
 end

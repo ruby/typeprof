@@ -7,12 +7,18 @@ end
 
 C.foo
 
-## assert
+## expected
 module M
   def self.foo: -> String
   def bar: -> String
   private
   def foo: -> String
+end
+
+## assert
+module M
+  def foo: -> String
+  def bar: -> String
 end
 
 ## update
@@ -25,11 +31,17 @@ end
 C.foo
 C.bar
 
-## assert
+## expected
 module M
   def self.foo: -> String
   def self.bar: -> String
   private
+  def foo: -> String
+  def bar: -> String
+end
+
+## assert
+module M
   def foo: -> String
   def bar: -> String
 end
@@ -45,11 +57,19 @@ end
 C.foo
 C.bar
 
-## assert
+## expected
 module M
   def self.foo: -> String
   def self.bar: -> String
   private
   def foo: -> String
   def bar: -> String
+end
+
+## assert
+module M
+  def foo: -> String
+  def self.foo: -> String
+  def bar: -> String
+  def self.bar: -> String
 end

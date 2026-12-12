@@ -10,9 +10,14 @@ end
 foo(true)
 foo(false)
 
-## assert
+## expected
 class Object
   def foo: (bool) -> ([true] | false)
+end
+
+## assert
+class Object
+  def foo: (bool) -> [bool]
 end
 
 ## update
@@ -23,7 +28,12 @@ end
 foo(true)
 foo(false)
 
-## assert
+## expected
 class Object
   def foo: (bool) -> (Integer | false)
+end
+
+## assert
+class Object
+  def foo: (bool) -> Integer
 end
