@@ -344,21 +344,16 @@ module TypeProf::Core
       # directly. We avoid get_keyword_arg here because it creates a fresh
       # Vertex each call, which would destabilize the change-set edges and
       # cause oscillation when match_arguments? runs on every box re-eval.
-      if a_args.keywords
-        method_type.req_keyword_keys.zip(method_type.req_keyword_values) do |key, ty|
-          return false unless keyword_arg_typecheck?(genv, changes, a_args.keywords, key, ty, param_map, required: true)
-        end
-        method_type.opt_keyword_keys.zip(method_type.opt_keyword_values) do |key, ty|
-          return false unless keyword_arg_typecheck?(genv, changes, a_args.keywords, key, ty, param_map)
-        end
-        if method_type.rest_keywords
-          return false unless rest_keyword_args_typecheck?(genv, changes, a_args.keywords, method_type, param_map)
-        end
-      elsif !method_type.req_keyword_keys.empty?
-        return false
-      end
+      return method_type.req_keyword_keys.empty? unless a_args.keywords
 
-      return true
+      # Forwarding can combine distinct sets of keywords from different calls.
+      # All required keys must be present in the same alternative.
+      # Check every match so each can contribute to generic type inference.
+      matched = a_args.keywords.types.empty?
+      a_args.keywords.each_type do |kw_ty|
+        matched = true if keyword_args_match?(genv, changes, kw_ty, method_type, param_map)
+      end
+      matched
     end
 
     def resolve_overload(changes, genv, method_type, node, param_map, a_args, ret, force)
@@ -538,46 +533,45 @@ module TypeProf::Core
       false
     end
 
-    # Typecheck a single keyword argument value against the expected type
-    # by directly inspecting the pre-existing value vertices in the
-    # keywords vertex's types (Record, Hash, Instance).
-    def keyword_arg_typecheck?(genv, changes, keywords_vtx, key, expected_ty, param_map, required: false)
-      keywords_vtx.each_type do |kw_ty|
-        val_vtx = case kw_ty
-        when Type::Hash then kw_ty.get_value(key)
-        when Type::Record
-          return false if required && !kw_ty.fields.key?(key)
-          kw_ty.get_value(key)
-        when Type::Instance then kw_ty.mod == genv.mod_hash ? kw_ty.args[1] : nil
-        else nil
+    def keyword_args_match?(genv, changes, kw_ty, method_type, param_map)
+      if kw_ty.is_a?(Type::Record)
+        return false unless method_type.req_keyword_keys.all? {|key| kw_ty.fields.key?(key) }
+      end
+
+      method_type.req_keyword_keys.zip(method_type.req_keyword_values) do |key, ty|
+        return false unless keyword_arg_typecheck?(genv, changes, kw_ty, key, ty, param_map)
+      end
+      method_type.opt_keyword_keys.zip(method_type.opt_keyword_values) do |key, ty|
+        return false unless keyword_arg_typecheck?(genv, changes, kw_ty, key, ty, param_map)
+      end
+      return true unless method_type.rest_keywords
+
+      named_keys = method_type.req_keyword_keys + method_type.opt_keyword_keys
+      rest_ty = method_type.rest_keywords
+      case kw_ty
+      when Type::Record
+        kw_ty.fields.each do |key, val_vtx|
+          next if named_keys.include?(key)
+          return false unless rest_ty.typecheck(genv, changes, val_vtx, param_map)
         end
-        return false if val_vtx && !expected_ty.typecheck(genv, changes, val_vtx, param_map)
+      when Type::Hash
+        val_vtx = kw_ty.base_type(genv).args[1]
+        return false if val_vtx && !rest_ty.typecheck(genv, changes, val_vtx, param_map)
+      when Type::Instance
+        if kw_ty.mod == genv.mod_hash && kw_ty.args[1]
+          return false unless rest_ty.typecheck(genv, changes, kw_ty.args[1], param_map)
+        end
       end
       true
     end
 
-    # Typecheck rest keyword argument values (those not consumed by named
-    # keywords) against the method type's rest_keywords type.
-    def rest_keyword_args_typecheck?(genv, changes, keywords_vtx, method_type, param_map)
-      named_keys = method_type.req_keyword_keys + method_type.opt_keyword_keys
-      rest_ty = method_type.rest_keywords
-      keywords_vtx.each_type do |kw_ty|
-        case kw_ty
-        when Type::Record
-          kw_ty.fields.each do |key, val_vtx|
-            next if named_keys.include?(key)
-            return false unless rest_ty.typecheck(genv, changes, val_vtx, param_map)
-          end
-        when Type::Hash
-          val_vtx = kw_ty.base_type(genv).args[1]
-          return false if val_vtx && !rest_ty.typecheck(genv, changes, val_vtx, param_map)
-        when Type::Instance
-          if kw_ty.mod == genv.mod_hash && kw_ty.args[1]
-            return false unless rest_ty.typecheck(genv, changes, kw_ty.args[1], param_map)
-          end
-        end
+    def keyword_arg_typecheck?(genv, changes, kw_ty, key, expected_ty, param_map)
+      val_vtx = case kw_ty
+      when Type::Hash, Type::Record then kw_ty.get_value(key)
+      when Type::Instance then kw_ty.mod == genv.mod_hash ? kw_ty.args[1] : nil
+      else nil
       end
-      true
+      !val_vtx || expected_ty.typecheck(genv, changes, val_vtx, param_map)
     end
 
     def show
@@ -696,6 +690,10 @@ module TypeProf::Core
         if ty.is_a?(Type::Record)
           fields = ty.fields.merge(@literal_pairs)
           changes.add_edge(genv, Source.new(Type::Record.new(genv, fields, ty.base_type(genv))), @ret)
+          merged = true
+        elsif ty.is_a?(Type::Hash) || (ty.is_a?(Type::Instance) && ty.mod == genv.mod_hash)
+          # A dynamic **rest may supply keys beyond the explicitly named ones.
+          changes.add_edge(genv, Source.new(Type::Hash.new(genv, @literal_pairs, ty.base_type(genv))), @ret)
           merged = true
         end
       end
