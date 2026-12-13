@@ -346,7 +346,7 @@ module TypeProf::Core
       # cause oscillation when match_arguments? runs on every box re-eval.
       if a_args.keywords
         method_type.req_keyword_keys.zip(method_type.req_keyword_values) do |key, ty|
-          return false unless keyword_arg_typecheck?(genv, changes, a_args.keywords, key, ty, param_map)
+          return false unless keyword_arg_typecheck?(genv, changes, a_args.keywords, key, ty, param_map, required: true)
         end
         method_type.opt_keyword_keys.zip(method_type.opt_keyword_values) do |key, ty|
           return false unless keyword_arg_typecheck?(genv, changes, a_args.keywords, key, ty, param_map)
@@ -354,6 +354,8 @@ module TypeProf::Core
         if method_type.rest_keywords
           return false unless rest_keyword_args_typecheck?(genv, changes, a_args.keywords, method_type, param_map)
         end
+      elsif !method_type.req_keyword_keys.empty?
+        return false
       end
 
       return true
@@ -539,11 +541,13 @@ module TypeProf::Core
     # Typecheck a single keyword argument value against the expected type
     # by directly inspecting the pre-existing value vertices in the
     # keywords vertex's types (Record, Hash, Instance).
-    def keyword_arg_typecheck?(genv, changes, keywords_vtx, key, expected_ty, param_map)
+    def keyword_arg_typecheck?(genv, changes, keywords_vtx, key, expected_ty, param_map, required: false)
       keywords_vtx.each_type do |kw_ty|
         val_vtx = case kw_ty
         when Type::Hash then kw_ty.get_value(key)
-        when Type::Record then kw_ty.get_value(key)
+        when Type::Record
+          return false if required && !kw_ty.fields.key?(key)
+          kw_ty.get_value(key)
         when Type::Instance then kw_ty.mod == genv.mod_hash ? kw_ty.args[1] : nil
         else nil
         end
