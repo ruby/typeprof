@@ -436,6 +436,19 @@ module TypeProf::Core
       cpath.drop(scope_cpath.size).join("::")
     end
 
+    def format_method_name(mid)
+      s = mid.to_s
+
+      case s
+      when /\A(_?)[A-Za-z_]\w*(\?|!|=)?\Z/
+        s
+      when *%w(|  ^  &  <=>  ==  ===  =~  >   >=  <   <=   <<  >> +  -  *  /  %   **   ~   +@  -@  []  []=  ` ! != !~)
+        s
+      else
+        "`#{ s }`"
+      end
+    end
+
     def format_superclass_path(node, superclass)
       sc_path = superclass.show_cpath
 
@@ -519,7 +532,7 @@ module TypeProf::Core
                 # A user-written method overrides the generated one
                 next if node.is_a?(AST::StructNewNode) &&
                         !@genv.resolve_method(node.static_cpath, mdef.singleton, mdef.mid).defs.empty?
-                out << "  " * stack.size + "def #{ mdef.singleton ? "self." : "" }#{ mdef.mid }: " + mdef.show(@options[:output_parameter_names])
+                out << "  " * stack.size + "def #{ mdef.singleton ? "self." : "" }#{ format_method_name(mdef.mid) }: " + mdef.show(@options[:output_parameter_names])
               end
               if node.is_a?(AST::StructNewNode) && node.kind == :struct &&
                  @genv.resolve_method(node.static_cpath, true, :[]).defs.empty?
@@ -558,7 +571,7 @@ module TypeProf::Core
                 pos = mdef.node.code_range.first
                 out << "  " * stack.size + "# #{ path }:#{ pos.lineno }:#{ pos.column + 1 }"
               end
-              out << "  " * stack.size + "def #{ mdef.singleton ? "self." : "" }#{ mdef.mid }: " + mdef.show(@options[:output_parameter_names])
+              out << "  " * stack.size + "def #{ mdef.singleton ? "self." : "" }#{ format_method_name(mdef.mid) }: " + mdef.show(@options[:output_parameter_names])
             end
           end
         end
