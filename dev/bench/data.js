@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797669811997,
+  "lastUpdate": 1797669812209,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -3301,6 +3301,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 46.96,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "150266136+nbifrye@users.noreply.github.com",
+            "name": "nbifrye",
+            "username": "nbifrye"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "c9f0c23ce5977786c8caf6e5e6de9d0b75a82a27",
+          "message": "Use the right-hand side as the value of attribute assignments (#514)\n\nIn Ruby, `recv.foo = v`, `recv[k] = v` and their compound forms such as\n`recv.foo += v` evaluate to the assigned value, or to the current value\nwhen `||=` or `&&=` short-circuits, whatever `foo=` or `[]=` returns.\nUse the type of the last argument as the type of such calls, adding nil\nwhen the receiver of `recv&.foo = v` may be nil, and move the\ncorresponding known issue scenario to the regular scenarios.",
+          "timestamp": "2026-12-19T17:41:00+09:00",
+          "tree_id": "218004c89d09ef91af3dd3bdb368109ad4b672a5",
+          "url": "https://github.com/ruby/typeprof/commit/c9f0c23ce5977786c8caf6e5e6de9d0b75a82a27"
+        },
+        "date": 1797669812176,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
             "unit": "%"
           }
         ]
