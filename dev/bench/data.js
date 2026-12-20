@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797753125875,
+  "lastUpdate": 1797754706778,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -1803,6 +1803,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 66.57,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "304d0da896c041be292a2fb43d2eea5f5d0117df",
+          "message": "Report forwarded keywords that match no RBS overload (#517)\n\nForwarding with `...` merges the keywords of several calls into one\nvertex. An overload matches when any of them is accepted, so a call\nwith a wrong keyword type was no longer reported when another call\nmatched.\n\nTrack which keyword alternatives each matching overload accepts, and\nreport a diagnostic when some alternative is accepted by none. If the\npreferred overload group leaves an alternative unmatched, also try the\nrest-positional group.",
+          "timestamp": "2026-12-20T17:16:13+09:00",
+          "tree_id": "9bc700051d46f08846af623478ab779f1145a3ba",
+          "url": "https://github.com/ruby/typeprof/commit/304d0da896c041be292a2fb43d2eea5f5d0117df"
+        },
+        "date": 1797754706156,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 3.79,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 2.84,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 23.19,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 56.74,
             "unit": "s"
           }
         ]
