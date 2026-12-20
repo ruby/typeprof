@@ -22,7 +22,7 @@ scenario/known-issues/splat-arg-order.rb: update #1, delete line at test.rb:4, r
 scenario/misc/module_function.rb: update #1 with the top-level copied into a method, delete line at test.rb:2
 scenario/misc/module_function.rb: update #1, delete line at test.rb:2
 scenario/misc/op_asgn_or.rb: update #1 with the top-level copied into a method, string -> symbol at test.rb:6, restored
-scenario/rbs/attr.rb: update #2, string -> symbol at test.rb:11
+scenario/rbs/attr.rb: update #2, string -> symbol at test.rb:9
 scenario/rbs/proc.rb: update #3
 scenario/rbs/proc.rb: update #5
 scenario/rbs/recursive1.rb: update #1, delete line at test.rb:3
