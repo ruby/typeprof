@@ -35,6 +35,10 @@ $ bundle install
 $ bundle exec rake test
 ```
 
+### Benchmark
+
+Benchmark results are published at https://ruby.github.io/typeprof/dev/bench/.
+
 ## More details
 
 - [Good first issues of TypeProf](https://speakerdeck.com/mame/good-first-issues-of-typeprof) (slides)
