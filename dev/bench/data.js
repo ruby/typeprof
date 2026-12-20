@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797753125693,
+  "lastUpdate": 1797753125875,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -3545,6 +3545,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/731f359f84566bea57346bb8522524d7df6ac0fd"
         },
         "date": 1797735383169,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "andypandy0527@berkeley.edu",
+            "name": "Andy Zhang",
+            "username": "ChinesePrince07"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "a1ca7dd42cc1d0285d1f75a01556d704e487c75e",
+          "message": "Reject RBS overloads with missing required keywords (#515)\n\n* Reject RBS overloads with missing required keywords\n\nCo-authored-by: OpenAI Codex (GPT-6) <noreply@openai.com>\n\n* Match forwarded keyword alternatives separately and keep dynamic rest keys\n\nCo-authored-by: OpenAI Codex (GPT-6) <noreply@openai.com>\n\n---------\n\nCo-authored-by: OpenAI Codex (GPT-6) <noreply@openai.com>",
+          "timestamp": "2026-12-20T16:49:37+09:00",
+          "tree_id": "178c21dcd0a2e98f518d08d8eef0d42df5100618",
+          "url": "https://github.com/ruby/typeprof/commit/a1ca7dd42cc1d0285d1f75a01556d704e487c75e"
+        },
+        "date": 1797753125853,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
