@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797735382990,
+  "lastUpdate": 1797735383200,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -3457,6 +3457,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/f58e6142e6e31bb54de10eac46cd583e52310b34"
         },
         "date": 1797735227351,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "731f359f84566bea57346bb8522524d7df6ac0fd",
+          "message": "Add a link to the benchmark results in README (#511)\n\nThe benchmark results are published on GitHub Pages, but nothing in the\nrepository pointed to them, so contributors had no way to find them.",
+          "timestamp": "2026-12-20T11:52:07+09:00",
+          "tree_id": "aef255748b8ff925b06e83207982a612e3b782d5",
+          "url": "https://github.com/ruby/typeprof/commit/731f359f84566bea57346bb8522524d7df6ac0fd"
+        },
+        "date": 1797735383169,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
