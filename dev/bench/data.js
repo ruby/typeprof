@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797669812209,
+  "lastUpdate": 1797735227161,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -1671,6 +1671,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 69.4,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "150266136+nbifrye@users.noreply.github.com",
+            "name": "nbifrye",
+            "username": "nbifrye"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f58e6142e6e31bb54de10eac46cd583e52310b34",
+          "message": "Quote method names that are not valid in RBS (#516)\n\nShow method names in backquotes unless RBS can parse them as they are,\nin the same way as RBS::Writer. This fixes the writer methods of\nStruct members such as `bar?`, which were shown as `def bar?=: ...`.\nMove the corresponding known issue scenario to the regular scenarios,\nand add a scenario that checks that a non-ASCII method name is quoted\nlike RBS::Writer does while operator method names are not.",
+          "timestamp": "2026-12-20T11:51:03+09:00",
+          "tree_id": "9694a02b41e139fc1a862210ea2007c19076627d",
+          "url": "https://github.com/ruby/typeprof/commit/f58e6142e6e31bb54de10eac46cd583e52310b34"
+        },
+        "date": 1797735226082,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 4.76,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 3.87,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 28.74,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 75.43,
             "unit": "s"
           }
         ]
