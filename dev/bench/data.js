@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797735227161,
+  "lastUpdate": 1797735227383,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -3369,6 +3369,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/c9f0c23ce5977786c8caf6e5e6de9d0b75a82a27"
         },
         "date": 1797669812176,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "150266136+nbifrye@users.noreply.github.com",
+            "name": "nbifrye",
+            "username": "nbifrye"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f58e6142e6e31bb54de10eac46cd583e52310b34",
+          "message": "Quote method names that are not valid in RBS (#516)\n\nShow method names in backquotes unless RBS can parse them as they are,\nin the same way as RBS::Writer. This fixes the writer methods of\nStruct members such as `bar?`, which were shown as `def bar?=: ...`.\nMove the corresponding known issue scenario to the regular scenarios,\nand add a scenario that checks that a non-ASCII method name is quoted\nlike RBS::Writer does while operator method names are not.",
+          "timestamp": "2026-12-20T11:51:03+09:00",
+          "tree_id": "9694a02b41e139fc1a862210ea2007c19076627d",
+          "url": "https://github.com/ruby/typeprof/commit/f58e6142e6e31bb54de10eac46cd583e52310b34"
+        },
+        "date": 1797735227351,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
