@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797735227383,
+  "lastUpdate": 1797735382990,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -1715,6 +1715,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 75.43,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "731f359f84566bea57346bb8522524d7df6ac0fd",
+          "message": "Add a link to the benchmark results in README (#511)\n\nThe benchmark results are published on GitHub Pages, but nothing in the\nrepository pointed to them, so contributors had no way to find them.",
+          "timestamp": "2026-12-20T11:52:07+09:00",
+          "tree_id": "aef255748b8ff925b06e83207982a612e3b782d5",
+          "url": "https://github.com/ruby/typeprof/commit/731f359f84566bea57346bb8522524d7df6ac0fd"
+        },
+        "date": 1797735382561,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 4.58,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 3.59,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 27.92,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 71.88,
             "unit": "s"
           }
         ]
