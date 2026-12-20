@@ -286,7 +286,7 @@ module TypeProf::Core
       destroy_symbol_proc_call_boxes(genv)
     end
 
-    def match_arguments?(genv, changes, param_map, a_args, method_type)
+    def match_arguments?(genv, changes, param_map, a_args, method_type, matched_keywords)
       # TODO: handle a tuple as a splat argument?
       if a_args.splat_flags.any?
         return false unless method_type.rest_positionals
@@ -349,22 +349,26 @@ module TypeProf::Core
       # Forwarding can combine distinct sets of keywords from different calls.
       # All required keys must be present in the same alternative.
       # Check every match so each can contribute to generic type inference.
+      # resolve_overloads reports alternatives that match no overload.
       matched = a_args.keywords.types.empty?
       a_args.keywords.each_type do |kw_ty|
-        matched = true if keyword_args_match?(genv, changes, kw_ty, method_type, param_map)
+        next unless keyword_args_match?(genv, changes, kw_ty, method_type, param_map)
+        matched = true
+        matched_keywords[kw_ty] = true
       end
       matched
     end
 
-    def resolve_overload(changes, genv, method_type, node, param_map, a_args, ret, force)
+    def resolve_overload(changes, genv, method_type, node, param_map, a_args, ret, force, matched_keywords)
       param_map0 = param_map.dup
+      matched_keywords0 = {}
       if method_type.type_params
         method_type.type_params.zip(yield(method_type)) do |(var, _default_ty), vtx|
           param_map0[var] = vtx # TODO: default_ty?
         end
       end
 
-      unless match_arguments?(genv, changes, param_map0, a_args, method_type)
+      unless match_arguments?(genv, changes, param_map0, a_args, method_type, matched_keywords0)
         if force
           meth = node.mid_code_range ? :mid_code_range : :code_range
           changes.add_diagnostic(meth, "wrong type of arguments") # XXX: more friendly and fine-grained error message
@@ -411,6 +415,7 @@ module TypeProf::Core
         end
       end
 
+      matched_keywords.merge!(matched_keywords0)
       force = true
       return true
 
@@ -431,7 +436,13 @@ module TypeProf::Core
     def resolve_overloads(changes, genv, node, param_map, a_args, ret, &blk)
       if @method_types.size == 1
         method_type = @method_types.first
-        resolve_overload(changes, genv, method_type, node, param_map, a_args, ret, true, &blk)
+        matched_keywords = {}
+        if resolve_overload(changes, genv, method_type, node, param_map, a_args, ret, true, matched_keywords, &blk)
+          unless all_keywords_matched?(a_args, matched_keywords)
+            meth = node.mid_code_range ? :mid_code_range : :code_range
+            changes.add_diagnostic(meth, "wrong type of arguments")
+          end
+        end
         return
       end
 
@@ -489,18 +500,28 @@ module TypeProf::Core
         a_args.splat_flags.any? ? [@method_types] : @method_types.partition_by_rest_positionals
 
       match_any_overload = false
+      matched_keywords = {}
       overload_groups.each do |method_types|
         method_types.each do |method_type|
-          if resolve_overload(changes, genv, method_type, node, param_map, a_args, ret, false, &blk)
+          if resolve_overload(changes, genv, method_type, node, param_map, a_args, ret, false, matched_keywords, &blk)
             match_any_overload = true
           end
         end
-        break if match_any_overload
+        # Keep trying the catch-all group for forwarded keywords that no
+        # overload in the preferred group accepted.
+        break if match_any_overload && all_keywords_matched?(a_args, matched_keywords)
       end
-      unless match_any_overload
+      unless match_any_overload && all_keywords_matched?(a_args, matched_keywords)
         meth = node.mid_code_range ? :mid_code_range : :code_range
         changes.add_diagnostic(meth, "failed to resolve overloads")
       end
+    end
+
+    # Forwarding can combine keywords from several calls. Each of them must be
+    # accepted by some overload, even if another one already matched.
+    def all_keywords_matched?(a_args, matched_keywords)
+      return true unless a_args.keywords
+      a_args.keywords.types.each_key.all? {|ty| matched_keywords[ty] }
     end
 
     # Check if any splatted argument has an Array element vertex
