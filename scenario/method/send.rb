@@ -61,7 +61,7 @@ class Foo4
 
   def test
     ary = [:foo, :bar]
-    ary.each { send(it, 1) }
+    ary.each {|mid| send(mid, 1) }
   end
 end
 

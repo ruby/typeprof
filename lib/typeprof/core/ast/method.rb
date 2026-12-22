@@ -119,7 +119,10 @@ module TypeProf::Core
         raise "unexpected keyword rest: #{ raw_args.keyword_rest.class }"
       end
 
-      block = raw_args.block.name || :"*anonymous_block" if raw_args.block
+      # Prism::NoBlockParameterNode is not defined before Prism 2.0.
+      if raw_args.block && raw_args.block.type != :no_block_parameter_node
+        block = raw_args.block.name || :"*anonymous_block"
+      end
 
       {
         req_positionals:,

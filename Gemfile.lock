@@ -12,7 +12,8 @@ GEM
     docile (1.4.1)
     logger (1.7.0)
     power_assert (3.0.1)
-    prism (1.9.0)
+    prism (2.3.0)
+    prism (2.3.0-x86_64-linux-gnu)
     rake (13.3.1)
     rbs (4.2.0)
       logger
