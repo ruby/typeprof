@@ -47,6 +47,29 @@ module TypeProf::Core
       assert_empty(diags)
     end
 
+    def test_update_rb_ast_accepts_no_block_parameter
+      omit("needs Prism 2.0 or later") unless Prism.const_defined?(:NoBlockParameterNode)
+
+      src = <<~RUBY
+        def foo(x, &nil) = x
+        foo(1)
+
+        def bar = [1].each {|x, &nil| x }
+
+        def baz = ->(x, &nil) { x }
+      RUBY
+      service = TypeProf::Core::Service.new({})
+      assert_true(service.update_rb_ast("t.rb", Prism.parse(src, version: "4.1")))
+
+      assert_equal(<<~RBS, dump(service, "t.rb"))
+        class Object
+          def foo: (Integer) -> Integer
+          def bar: -> Array[Integer]
+          def baz: -> Proc
+        end
+      RBS
+    end
+
     def test_update_rb_ast_with_syntax_error_returns_false
       service = TypeProf::Core::Service.new({})
       assert_false(service.update_rb_ast("t.rb", Prism.parse("def foo(\n")))
