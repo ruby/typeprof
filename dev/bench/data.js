@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797932673914,
+  "lastUpdate": 1797935566026,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -1891,6 +1891,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 74.23,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "a9903f2abe29055627440a7a30970e8639a964d4",
+          "message": "Run known-issue scenarios with their current behavior (#509)\n\nKnown-issue scenarios were excluded from the tests, so nobody noticed\nwhen one of them got fixed. Running them showed that each one stopped\nat its first failing check, so the current behavior of the later checks\nwas unknown, and two of them crashed.\n\n`## expected` holds the expected output, and the check directive after\nit holds the current output. `## raises` records the exception of a\nscenario that crashes. The test fails when the output matches\n`## expected` or the exception is no longer raised, so that a fixed\nissue is moved out of scenario/known-issues.",
+          "timestamp": "2026-12-22T19:30:47+09:00",
+          "tree_id": "ed806c08b1caa3c9545ec003aeee5a991cc546a7",
+          "url": "https://github.com/ruby/typeprof/commit/a9903f2abe29055627440a7a30970e8639a964d4"
+        },
+        "date": 1797935565343,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 3.36,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 2.59,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 19.3,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 50.04,
             "unit": "s"
           }
         ]
