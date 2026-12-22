@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797754706955,
+  "lastUpdate": 1797932673695,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -1847,6 +1847,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 56.74,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "6b4d60c7cd3a69343ce34a3361042b1cd847d466",
+          "message": "Fix crash on `&nil` parameters (#518)\n\n* Update Prism to 2.3.0 in Gemfile.lock\n\nPrism 1.9.0 cannot parse the syntax added in Ruby 4.1, so CI could not\ntest it.\n\nPrism 2.0 or later parses with the syntax of the running Ruby by default.\nOn Ruby 3.3, `it` is therefore a method call, and the scenarios that use\nit as a block parameter fail.\n\n* Fix crash on `&nil` parameters\n\nRuby 4.1 allows `def foo(&nil)` to declare that a method accepts no block.\nTypeProf raised a NoMethodError on it, because the node that Prism returns\nfor `&nil` has no name.",
+          "timestamp": "2026-12-22T18:41:53+09:00",
+          "tree_id": "edfb801a0c022e5cd720228bb953bc4121531460",
+          "url": "https://github.com/ruby/typeprof/commit/6b4d60c7cd3a69343ce34a3361042b1cd847d466"
+        },
+        "date": 1797932673268,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 4.75,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 4.01,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 29.62,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 74.23,
             "unit": "s"
           }
         ]
