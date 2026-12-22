@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797935566176,
+  "lastUpdate": 1797939288130,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -1935,6 +1935,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 50.04,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "398d0a9802f0dda33e45ed1aa08c25fb606def87",
+          "message": "Automate creating the release pull request (#520)\n\nEvery release meant pushing the branch and copying the generated\nrelease notes into the pull request by hand.",
+          "timestamp": "2026-12-22T20:32:42+09:00",
+          "tree_id": "39378932684426bab39d0a7c701d144a3279c60d",
+          "url": "https://github.com/ruby/typeprof/commit/398d0a9802f0dda33e45ed1aa08c25fb606def87"
+        },
+        "date": 1797939287420,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 3.65,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 2.95,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 20.83,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 53.03,
             "unit": "s"
           }
         ]
