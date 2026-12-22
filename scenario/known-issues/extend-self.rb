@@ -7,10 +7,15 @@ end
 
 M.hello
 
-## assert
+## expected
 module M
   def hello: -> String
   def self.hello: -> String
+end
+
+## assert
+module M
+  def hello: -> String
 end
 
 ## update
@@ -24,10 +29,17 @@ end
 
 App.shout("hi")
 
-## assert
+## expected
 module Helpers
   def shout: (String) -> String
 end
 module App
   extend Helpers
+end
+
+## assert
+module Helpers
+  def shout: (String) -> String
+end
+module App
 end

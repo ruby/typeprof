@@ -6,10 +6,15 @@ end
 
 C.new.greet
 
-## assert
+## expected
 class C
   def hello: -> String
   alias greet hello
+end
+
+## assert
+class C
+  def hello: -> String
 end
 
 ## update
@@ -20,8 +25,13 @@ end
 
 C.new.greet
 
-## assert
+## expected
 class C
   def hello: -> String
   alias greet hello
+end
+
+## assert
+class C
+  def hello: -> String
 end

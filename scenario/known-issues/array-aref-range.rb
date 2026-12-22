@@ -9,8 +9,14 @@ end
 
 bar([1, "str"])
 
-## assert
+## expected
 class Object
   def foo: -> Array[Integer]?
   def bar: ([Integer, String]) -> Array[Integer | String]?
+end
+
+## assert
+class Object
+  def foo: -> Integer
+  def bar: ([Integer, String]) -> (Integer | String)
 end

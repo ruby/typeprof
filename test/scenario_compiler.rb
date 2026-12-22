@@ -1,4 +1,10 @@
 class ScenarioCompiler
+  CHECK_COMMANDS = %w[
+    assert assert_without_validation diagnostics hover code_lens completion
+    definition type_definition references rename
+  ]
+  KNOWN_ISSUE_COMMANDS = %w[expected raises]
+
   def initialize(scenarios, output_declarations: false, check_diff: true, fast: true)
     @scenarios = scenarios
     @output_declarations = output_declarations
@@ -21,6 +27,12 @@ class ScenarioCompiler
       class ScenarioTest < Test::Unit::TestCase
         core = TypeProf::Core::Service.new({})
         _ = core # stop "unused" warning
+
+        def check_known_issue(expected, output)
+          return unless expected
+          return if expected.strip != output.strip
+          flunk("This known issue seems to be fixed. Remove `## expected` and move the scenario out of scenario/known-issues.")
+        end
     END
   end
 
@@ -78,11 +90,16 @@ class ScenarioCompiler
     content_line_count = 0
     @file = "test.rb"
     @pos = [0, 0]
+    known_issue = File.basename(File.dirname(scenario)) == "known-issues"
     out = %(eval(<<'TYPEPROF_SCENARIO_END', nil, #{ scenario.dump }, 1)\n)
-    out << %(test(#{ scenario.dump }) do )
-    unless @fast
+    # An exception may leave the service broken, so do not share it
+    isolated = known_issue && File.foreach(scenario, encoding: "UTF-8").any? {|line| line.match?(/\A##\s*raises\b/) }
+    out << %(test(#{ scenario.dump }) do #{ isolated ? "|;core| " : "" }known_expected = nil;)
+    if !@fast || isolated
       out << "core = TypeProf::Core::Service.new({});"
     end
+    has_known_issue_directive = false
+    directive_start = nil
     close_str = ""
     need_comment_removal = false
     current_command = nil
@@ -97,7 +114,15 @@ class ScenarioCompiler
         out << close_str
         content_line_count = 0
         if line =~ /\A##\s*(\w+)(?::\s*(?:\[(\w+)\]|(.*?)(?::(\d+)(?::(\d+))?)?))?\z/
+          prev_command = current_command
           current_command = $1
+          if KNOWN_ISSUE_COMMANDS.include?(current_command)
+            raise "`## #{ current_command }` is only allowed in scenario/known-issues: #{ scenario }" unless known_issue
+            has_known_issue_directive = true
+          end
+          if prev_command == "expected" && !CHECK_COMMANDS.include?(current_command)
+            raise "`## expected` must be followed by a check directive in #{ scenario }"
+          end
           if $2
             resolve_marker_for_directive(markers, $2)
           elsif $3
@@ -105,11 +130,17 @@ class ScenarioCompiler
             @file = $3
             @pos = [$4.to_i, $5.to_i]
           end
+          if current_command == "raises"
+            raise "`## raises` must follow another directive in #{ scenario }" unless directive_start
+            out.insert(directive_start, "begin;")
+          end
+          directive_start = out.size
           ary = send("handle_#{ current_command }").lines.map {|s| s.strip }.join(";").split("DATA")
           raise if ary.size != 2
           open_str, close_str = ary
           out << open_str.chomp
-          close_str += "\n"
+          # `## expected` is consumed by the next directive
+          close_str += current_command == "expected" ? "\n" : ";known_expected = nil\n"
           need_comment_removal = true if current_command == "definition"
         else
           raise "unknown directive: #{ line.inspect }"
@@ -131,6 +162,10 @@ class ScenarioCompiler
         out << line.gsub("\\") { "\\\\" } << "\n"
       end
     end
+    raise "`## expected` must be followed by a check directive in #{ scenario }" if current_command == "expected"
+    if known_issue && !has_known_issue_directive
+      raise "a scenario in scenario/known-issues needs `## expected` or `## raises`: #{ scenario }"
+    end
     out << close_str
     if @output_declarations
       out << <<-END
@@ -140,7 +175,7 @@ class ScenarioCompiler
           core.diagnostics(#{ @file.dump }) {|diag| pp diag }
         end
       END
-    else
+    elsif !isolated
       out << "ensure core.reset!\n"
     end
     out << "end\n"
@@ -164,14 +199,16 @@ class ScenarioCompiler
   def handle_assert
     <<-END
 output = core.dump_declarations(#{ @file.dump })
+check_known_issue(known_expected, output)
 assert_equal(%q\0DATA\0.rstrip, output.rstrip)
-RBS::Parser.parse_signature(output)
+RBS::Parser.parse_signature(output) unless known_expected
     END
   end
 
   def handle_assert_without_validation
     <<-END
 output = core.dump_declarations(#{ @file.dump })
+check_known_issue(known_expected, output)
 assert_equal(%q\0DATA\0.rstrip, output.rstrip)
     END
   end
@@ -183,6 +220,7 @@ core.diagnostics(#{ @file.dump }) {|diag|
   output << [diag.code_range, diag.msg]
 }
 output = output.sort.map {|cr, msg| cr.to_s + ": " + msg }.join(\"\\n\")
+check_known_issue(known_expected, output)
 assert_equal(%q\0DATA\0.rstrip, output)
     END
   end
@@ -190,6 +228,7 @@ assert_equal(%q\0DATA\0.rstrip, output)
   def handle_hover
     <<-END
 output = core.hover(#{ @file.dump }, TypeProf::CodePosition.new(#{ @pos.join(",") }))
+check_known_issue(known_expected, output)
 assert_equal(%q\0DATA\0.strip, output.strip)
     END
   end
@@ -199,6 +238,7 @@ assert_equal(%q\0DATA\0.strip, output.strip)
 output = []
 core.code_lens(#{ @file.dump }) {|cr, hint| output << (cr.first.to_s + ": " + hint) }
 output = output.join(\"\\n\")
+check_known_issue(known_expected, output)
 assert_equal(%q\0DATA\0.rstrip, output)
     END
   end
@@ -207,6 +247,7 @@ assert_equal(%q\0DATA\0.rstrip, output)
     <<-END
 output = []
 core.completion(#{ @file.dump }, ".", TypeProf::CodePosition.new(#{ @pos.join(",") })) {|_mid, hint| output << hint }
+check_known_issue(known_expected, known_expected && output[0..known_expected.strip.count(\"\\n\")].join(\"\\n\"))
 assert_equal(exp = %q\0DATA\0.rstrip, output[0..exp.count(\"\\n\")].join(\"\\n\"))
     END
   end
@@ -214,28 +255,55 @@ assert_equal(exp = %q\0DATA\0.rstrip, output[0..exp.count(\"\\n\")].join(\"\\n\"
   def handle_definition
     <<-END
 output = core.definitions(#{ @file.dump }, TypeProf::CodePosition.new(#{ @pos.join(",") }))
-assert_equal(exp = %q\0DATA\0.rstrip, output.map {|file, cr| (file || "(nil)") + ":" + cr.to_s }.join(\"\\n\"))
+output = output.map {|file, cr| (file || "(nil)") + ":" + cr.to_s }.join(\"\\n\")
+check_known_issue(known_expected, output)
+assert_equal(%q\0DATA\0.rstrip, output)
     END
   end
 
   def handle_type_definition
     <<-END
 output = core.type_definitions(#{ @file.dump }, TypeProf::CodePosition.new(#{ @pos.join(",") }))
-assert_equal(exp = %q\0DATA\0.rstrip, output.map {|file, cr| (file || "(nil)") + ":" + cr.to_s }.join(\"\\n\"))
+output = output.map {|file, cr| (file || "(nil)") + ":" + cr.to_s }.join(\"\\n\")
+check_known_issue(known_expected, output)
+assert_equal(%q\0DATA\0.rstrip, output)
     END
   end
 
   def handle_references
     <<-END
 output = core.references(#{ @file.dump }, TypeProf::CodePosition.new(#{ @pos.join(",") }))
-assert_equal(exp = %q\0DATA\0.rstrip, output.map {|file, cr| file + ":" + cr.to_s }.join(\"\\n\"))
+output = output.map {|file, cr| file + ":" + cr.to_s }.join(\"\\n\")
+check_known_issue(known_expected, output)
+assert_equal(%q\0DATA\0.rstrip, output)
     END
   end
 
   def handle_rename
     <<-END
 output = core.rename(#{ @file.dump }, TypeProf::CodePosition.new(#{ @pos.join(",") }))
-assert_equal(exp = %q\0DATA\0.rstrip, output.map {|file, cr| file + ":" + cr.to_s }.join(\"\\n\"))
+output = output.map {|file, cr| file + ":" + cr.to_s }.join(\"\\n\")
+check_known_issue(known_expected, output)
+assert_equal(%q\0DATA\0.rstrip, output)
+    END
+  end
+
+  # Parenthesized because compile_scenario strips a trailing "\0"
+  def handle_expected
+    <<-END
+known_expected = (%q\0DATA\0)
+    END
+  end
+
+  def handle_raises
+    <<-END
+rescue Test::Unit::AssertionFailedError
+  raise
+rescue StandardError, SystemStackError => e
+  assert_equal(%q\0DATA\0.strip, e.class.name)
+else
+  flunk("This known issue no longer raises an exception. Check the current behavior and update the scenario.")
+end
     END
   end
 end

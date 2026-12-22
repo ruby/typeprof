@@ -8,8 +8,14 @@ def bar
   defined?(@unknown)
 end
 
-## assert
+## expected
 class Object
   def foo: -> String?
   def bar: -> String?
+end
+
+## assert
+class Object
+  def foo: -> bool
+  def bar: -> bool
 end

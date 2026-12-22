@@ -14,7 +14,12 @@ end
 foo(1)
 foo("str")
 
-## assert
+## expected
 class Object
   def foo: (Integer | String) -> (:integer | :none | :string)
+end
+
+## assert
+class Object
+  def foo: (Integer | String) -> :string
 end

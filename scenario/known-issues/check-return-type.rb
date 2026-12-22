@@ -13,5 +13,7 @@ class Foo
   attr_accessor :foo
 end
 
-## diagnostics: test.rb
+## expected
 (6,2)-(6,20): expected: Foo; actual: (Foo | Integer)
+
+## diagnostics: test.rb

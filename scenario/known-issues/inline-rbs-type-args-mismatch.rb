@@ -7,9 +7,19 @@ class Bar
   def foo = Foo.new
 end
 
-## assert
+## raises
+NoMethodError
+
+## expected
 class Foo
 end
 class Bar
   def foo: -> Foo[Integer]
+end
+
+## assert
+class Foo
+end
+class Bar
+  def foo: -> Foo
 end

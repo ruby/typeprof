@@ -10,9 +10,14 @@ end
 
 check(["str"])
 
-## assert
+## expected
 class Object
   def check: ([String]) -> (:none | String)
+end
+
+## assert
+class Object
+  def check: ([String]) -> (:none | String)?
 end
 
 ## update
@@ -23,7 +28,12 @@ def each_entry
   end
 end
 
-## assert
+## expected
 class Object
   def each_entry: { (String) -> untyped } -> nil
+end
+
+## assert
+class Object
+  def each_entry: { (String?) -> untyped } -> nil
 end

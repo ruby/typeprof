@@ -11,7 +11,7 @@ end
 
 def test = C.new.hello
 
-## assert
+## expected
 module M
   def hello: -> :module
 end
@@ -21,6 +21,17 @@ class C
 end
 class Object
   def test: -> :module
+end
+
+## assert
+module M
+  def hello: -> :module
+end
+class C
+  def hello: -> :class
+end
+class Object
+  def test: -> :class
 end
 
 ## update
@@ -34,7 +45,7 @@ end
 
 def test = C.new.hello
 
-## assert
+## expected
 module M
   def hello: -> :module
 end
@@ -43,4 +54,14 @@ class C
 end
 class Object
   def test: -> :module
+end
+
+## assert
+module M
+  def hello: -> :module
+end
+class C
+end
+class Object
+  def test: -> untyped
 end

@@ -10,5 +10,7 @@ end
 def check1 = foo(get1)
 def check2 = foo(get2)
 
-## diagnostics
+## expected
 (2,13)-(2,16): expected: (String | Integer); actual: (String | Integer)?
+
+## diagnostics

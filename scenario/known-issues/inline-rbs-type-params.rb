@@ -4,7 +4,12 @@ class C
   def id(x) = x
 end
 
-## assert
+## expected
 class C
   def id: [T] (T) -> T
+end
+
+## assert
+class C
+  def id: (var[T]) -> var[T]
 end
