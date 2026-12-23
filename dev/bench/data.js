@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798031169774,
+  "lastUpdate": 1798031169958,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -3985,6 +3985,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/398d0a9802f0dda33e45ed1aa08c25fb606def87"
         },
         "date": 1797939288262,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "mame@ruby-lang.org",
+            "name": "Yusuke Endoh",
+            "username": "mame"
+          },
+          "committer": {
+            "email": "mame@ruby-lang.org",
+            "name": "Yusuke Endoh",
+            "username": "mame"
+          },
+          "distinct": true,
+          "id": "59203364aafc44741230b79b07ec2d97e45bef1d",
+          "message": "Add a known issue scenario for an untyped hash splatted as keywords\n\nWhen an untyped hash is splatted after a named keyword, the type of the\nnamed keyword leaks into the values of the splatted hash. An RBS method\nthat requires another keyword then reports \"wrong type of arguments\".",
+          "timestamp": "2026-12-23T22:03:57+09:00",
+          "tree_id": "03ca30ee0254a2c9753aaf32daab338989e0beeb",
+          "url": "https://github.com/ruby/typeprof/commit/59203364aafc44741230b79b07ec2d97e45bef1d"
+        },
+        "date": 1798031169935,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
