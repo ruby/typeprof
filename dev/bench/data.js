@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798031693442,
+  "lastUpdate": 1798031693600,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -4073,6 +4073,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/59203364aafc44741230b79b07ec2d97e45bef1d"
         },
         "date": 1798031169935,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "mame@ruby-lang.org",
+            "name": "Yusuke Endoh",
+            "username": "mame"
+          },
+          "distinct": true,
+          "id": "1a106f8a84ebfc61a5b214b66bb9b8f91177a3b7",
+          "message": "Bump version to v0.33.3",
+          "timestamp": "2026-12-23T22:12:54+09:00",
+          "tree_id": "e54e17854847892ace3de51b56883f3bb0b5d364",
+          "url": "https://github.com/ruby/typeprof/commit/1a106f8a84ebfc61a5b214b66bb9b8f91177a3b7"
+        },
+        "date": 1798031693575,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
