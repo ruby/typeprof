@@ -587,7 +587,11 @@ module TypeProf::Core
       if literal_pairs.empty?
         [Source.new(base_hash_type), false]
       elsif rest_keywords
-        fallback = Source.new(Type::Record.new(genv, literal_pairs, base_hash_type))
+        # The rest is not known yet (e.g., the method is never called), so it
+        # may supply keys beyond the explicitly named ones. Their types are
+        # unknown, so the named ones must not be used for them.
+        unknown_hash_type = genv.gen_hash_type(Vertex.new(node), Vertex.new(node))
+        fallback = Source.new(Type::Hash.new(genv, literal_pairs, unknown_hash_type))
         [changes.add_keyword_merge_box(genv, rest_keywords, literal_pairs, fallback).ret, false]
       else
         [Source.new(Type::Record.new(genv, literal_pairs, base_hash_type)), false]
