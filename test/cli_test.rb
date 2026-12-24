@@ -110,6 +110,19 @@ module TypeProf
       END
     end
 
+    def test_e2e_output_param_names_anonymous
+      assert_equal(<<~END, test_run("anonymous_params", ["--show-parameter-names", "."]))
+        # TypeProf #{ TypeProf::VERSION }
+
+        # ./anonymous_params.rb
+        class Object
+          def foo: (String a, *String, ?k: Integer k, **untyped) -> String
+          def bar: (*String, **untyped) -> String
+          def baz: (String a, *Integer rest, **untyped) -> Array[Integer]
+        end
+      END
+    end
+
     def test_e2e_output_source_location
       assert_equal(<<~END, test_run("basic", ["--show-source-location", "."]))
         # TypeProf #{ TypeProf::VERSION }
