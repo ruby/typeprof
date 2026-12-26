@@ -24,6 +24,7 @@ module TypeProf::Core
     def reuse(new_node)
       @node = new_node
       @changes.reuse(new_node)
+      @symbol_proc_call_boxes&.each_value {|box| box.reuse(new_node) }
     end
 
     def on_type_added(genv, src_tyvar, added_types)
