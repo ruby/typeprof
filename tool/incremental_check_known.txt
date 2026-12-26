@@ -1,6 +1,5 @@
 scenario/args/splat-twice.rb: update #1, delete line at test.rb:3, restored
 scenario/args/splat-twice.rb: update #1, integer -> string at test.rb:3
-scenario/array/rbs_tuple.rb: update #1, delete line at test.rb:4
 scenario/block/anonymous_block_forwarding.rb: update #1 with the top-level copied into a method, delete line at test.rb:6
 scenario/block/anonymous_block_forwarding.rb: update #1, delete line at test.rb:6
 scenario/block/block_pass.rb: update #1, delete line at test.rb:2
@@ -10,7 +9,6 @@ scenario/flow/is_a_module.rb: update #1 with the top-level copied into a method,
 scenario/flow/is_a_module.rb: update #1 with the top-level copied into a method, include -> extend at test.rb:6
 scenario/flow/while.rb: update #1 with the top-level copied into a method, integer -> string at test.rb:9, restored
 scenario/flow/while.rb: update #1, integer -> string at test.rb:9, restored
-scenario/hash/basic1.rb: update #1, delete line at test.rb:4
 scenario/known-issues/cyclic-include.rb: error
 scenario/known-issues/inline-rbs-type-args-mismatch.rb: error
 scenario/known-issues/module-function.rb: update #3 with the top-level copied into a method, delete line at test.rb:2
