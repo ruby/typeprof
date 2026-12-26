@@ -9,7 +9,6 @@ scenario/flow/is_a_module.rb: update #1 with the top-level copied into a method,
 scenario/flow/while.rb: update #1 with the top-level copied into a method, integer -> string at test.rb:9, restored
 scenario/flow/while.rb: update #1, integer -> string at test.rb:9, restored
 scenario/known-issues/cyclic-include.rb: error
-scenario/known-issues/inline-rbs-type-args-mismatch.rb: error
 scenario/known-issues/module-function.rb: update #3 with the top-level copied into a method, delete line at test.rb:2
 scenario/known-issues/module-function.rb: update #3, delete line at test.rb:2
 scenario/known-issues/next-in-branch.rb: update #1 with the top-level copied into a method, integer -> string at test.rb:13, restored

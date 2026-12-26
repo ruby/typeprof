@@ -6,6 +6,7 @@ module TypeProf::Core
       a_vtx.each_type do |ty|
         next if ty.is_a?(Type::Bot)
         found_any = true
+        return false if f_args.size > f_mod.type_params.size
         ty = ty.base_type(genv)
         while ty
           if ty.mod == f_mod && ty.is_a?(Type::Instance)
