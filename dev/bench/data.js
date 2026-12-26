@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798276517768,
+  "lastUpdate": 1798276517971,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -4337,6 +4337,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/43022735356595029e1b2cd25312583a62e63364"
         },
         "date": 1798274858601,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "79bdef326b2b3c977485a13c2db7b060584c38d5",
+          "message": "Detect removed trailing elements in AST diff (#526)\n\nAfter editing `[1, \"str\"]` to `[1]` in a method, the type was still\n`[Integer, String]`. Hash literals and the exception list of `rescue`\nhad the same problem.\n\n`zip` ignores the extra elements of its argument, so the method looked\nunchanged and its old result was reused.",
+          "timestamp": "2026-12-26T18:13:05+09:00",
+          "tree_id": "83cbd6d53836e10cb84600a8caeade7e0f13cc7a",
+          "url": "https://github.com/ruby/typeprof/commit/79bdef326b2b3c977485a13c2db7b060584c38d5"
+        },
+        "date": 1798276517944,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
