@@ -1,5 +1,3 @@
-scenario/args/splat-twice.rb: update #1, delete line at test.rb:3, restored
-scenario/args/splat-twice.rb: update #1, integer -> string at test.rb:3
 scenario/block/anonymous_block_forwarding.rb: update #1 with the top-level copied into a method, delete line at test.rb:6
 scenario/block/anonymous_block_forwarding.rb: update #1, delete line at test.rb:6
 scenario/block/block_pass.rb: update #1, delete line at test.rb:2
@@ -14,8 +12,6 @@ scenario/known-issues/module-function.rb: update #3 with the top-level copied in
 scenario/known-issues/module-function.rb: update #3, delete line at test.rb:2
 scenario/known-issues/next-in-branch.rb: update #1 with the top-level copied into a method, integer -> string at test.rb:13, restored
 scenario/known-issues/next-in-branch.rb: update #1, integer -> string at test.rb:13, restored
-scenario/known-issues/splat-arg-order.rb: update #1, delete line at test.rb:2, restored
-scenario/known-issues/splat-arg-order.rb: update #1, delete line at test.rb:4, restored
 scenario/misc/module_function.rb: update #1 with the top-level copied into a method, delete line at test.rb:2
 scenario/misc/module_function.rb: update #1, delete line at test.rb:2
 scenario/misc/op_asgn_or.rb: update #1 with the top-level copied into a method, string -> symbol at test.rb:6, restored
