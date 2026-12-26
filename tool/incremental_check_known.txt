@@ -4,7 +4,6 @@ scenario/block/anonymous_block_forwarding.rb: update #1 with the top-level copie
 scenario/block/anonymous_block_forwarding.rb: update #1, delete line at test.rb:6
 scenario/block/block_pass.rb: update #1, delete line at test.rb:2
 scenario/block/block_pass.rb: update #2, delete line at test.rb:2
-scenario/block/symbol_to_proc.rb: update #2, string -> symbol at test.rb:14
 scenario/flow/is_a_module.rb: update #1 with the top-level copied into a method, delete line at test.rb:6
 scenario/flow/is_a_module.rb: update #1 with the top-level copied into a method, include -> extend at test.rb:6
 scenario/flow/while.rb: update #1 with the top-level copied into a method, integer -> string at test.rb:9, restored
