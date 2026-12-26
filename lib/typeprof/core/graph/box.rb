@@ -909,7 +909,8 @@ module TypeProf::Core
         names.concat(@node.opt_keywords)
         names << @node.rest_keywords if @node.rest_keywords
         args = args.zip(names).map do |arg, name|
-          name ? "#{ arg } #{ name }" : arg
+          # Anonymous parameters only have a placeholder such as `*anonymous_rest` or `...`
+          name && !name.start_with?("*", "...") ? "#{ arg } #{ name }" : arg
         end
       end
 
