@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798277252385,
+  "lastUpdate": 1798279087632,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -2243,6 +2243,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 60.38,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "078365ee0240a70c714160825a06f93c09d7ddd9",
+          "message": "Re-run calls when a splatted argument changes (#529)\n\nThe result of `take(*ary)` became `untyped` when `ary` was edited, or\nwhen the method that returns `ary` was defined after the call.\n\nThe call depended on the types of the elements, but not on the array\nthat has them.",
+          "timestamp": "2026-12-26T18:55:29+09:00",
+          "tree_id": "60d2636eb0985be4e2bee3852b69218d75f40b03",
+          "url": "https://github.com/ruby/typeprof/commit/078365ee0240a70c714160825a06f93c09d7ddd9"
+        },
+        "date": 1798279087218,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 4.77,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 3.69,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 27.37,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 71.16,
             "unit": "s"
           }
         ]
