@@ -220,6 +220,8 @@ module TypeProf::Core
       start_rest.upto(end_rest - 1) do |i|
         a_arg = @positionals[i]
         if @splat_flags[i]
+          # MethodDefBox passes a new Source on every run, which would re-run it forever
+          changes.add_edge(genv, a_arg, changes.target) if a_arg.is_a?(Vertex)
           a_arg.each_type do |ty|
             ty = ty.base_type(genv)
             if ty.is_a?(Type::Instance) && ty.mod == genv.mod_ary && ty.args[0]
