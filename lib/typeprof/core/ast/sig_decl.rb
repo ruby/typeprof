@@ -465,8 +465,8 @@ module TypeProf::Core
       def subnodes = { reader:, writer: }
 
       def install0(genv)
-        @reader.install0(genv)
-        @writer.install0(genv)
+        @reader.install(genv)
+        @writer.install(genv)
         Source.new
       end
     end
