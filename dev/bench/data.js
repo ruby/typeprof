@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798269736663,
+  "lastUpdate": 1798274858444,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -2111,6 +2111,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 60.68,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "43022735356595029e1b2cd25312583a62e63364",
+          "message": "Remove methods of deleted RBS `attr_accessor` (#525)\n\nDeleting `attr_accessor` from an RBS file did not remove its methods, so\ncalls to them were not reported. Each edit of the file also added them\nagain, which duplicated diagnostics.\n\n`install0` alone does not commit the changes of a node, so there was\nnothing to roll back.",
+          "timestamp": "2026-12-26T17:45:24+09:00",
+          "tree_id": "9dbae0f93aaf7c1260d1a42829c75f6a06d6dc70",
+          "url": "https://github.com/ruby/typeprof/commit/43022735356595029e1b2cd25312583a62e63364"
+        },
+        "date": 1798274857826,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 4.05,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 3.14,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 23.89,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 58.03,
             "unit": "s"
           }
         ]
