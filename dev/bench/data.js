@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798276517971,
+  "lastUpdate": 1798277252203,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -2199,6 +2199,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 60.56,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "bc731791382f46205e19c9e7363a5476c20aa54a",
+          "message": "Report errors in `&:sym` calls after an edit (#527)\n\nIf `apply_to` yields its argument, editing `apply_to(\"1\", &:to_i)` to\n`apply_to(:sym, &:to_i)` did not report the undefined method.\n\nAs `apply_to` itself did not change, its boxes were moved to the new AST\nnode. The boxes of symbol procs are not in the ChangeSet and were left\nbehind, so the error was added to the old node.",
+          "timestamp": "2026-12-26T18:25:13+09:00",
+          "tree_id": "e3d5812a261cc84bf1f2886f83bea0cd0dcd814c",
+          "url": "https://github.com/ruby/typeprof/commit/bc731791382f46205e19c9e7363a5476c20aa54a"
+        },
+        "date": 1798277251563,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 3.88,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 3.17,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 23.61,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 60.38,
             "unit": "s"
           }
         ]
