@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798279087844,
+  "lastUpdate": 1798279221834,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -2287,6 +2287,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 71.16,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "db409f7e212ea13ce1f4c0c44da5e37d1db7f6ec",
+          "message": "Fix crash on too many type arguments (#528)\n\nAn RBS type such as `Foo[Integer]` raised a NoMethodError if `Foo` has\nno type parameters. Report it as a type mismatch, in the same way as a\ntype with an unknown class name.\n\nThe known issue scenario expected the output to be `Foo[Integer]`, but\nthat is not valid RBS.",
+          "timestamp": "2026-12-26T18:57:36+09:00",
+          "tree_id": "ce3f7c39b50b0f803ec8700ab92c6e2914ef6050",
+          "url": "https://github.com/ruby/typeprof/commit/db409f7e212ea13ce1f4c0c44da5e37d1db7f6ec"
+        },
+        "date": 1798279221447,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 4.02,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 3.27,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 24.09,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 61.71,
             "unit": "s"
           }
         ]
