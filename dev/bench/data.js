@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798031693600,
+  "lastUpdate": 1798269736444,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -2067,6 +2067,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 52.94,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "agarwalvikash209@gmail.com",
+            "name": "Vikash Agarwal",
+            "username": "vikashagarwal"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "e5082b8c2fc3309c38971d179f439a739cfb37bc",
+          "message": "Do not show placeholder names of anonymous parameters (#523)\n\nWith --show-parameter-names, the parameters `*`, `**` and `...` were shown\nwith the placeholder that TypeProf uses for them internally, such as\n`*untyped *anonymous_rest`, which is not valid RBS. Show only their type.\n\nCo-authored-by: Vikash Agarwal <10206098+vikashagarwal@users.noreply.github.com>",
+          "timestamp": "2026-12-26T16:19:56+09:00",
+          "tree_id": "952f57340edfa6eb6b1fd195bf3c56886e525bd8",
+          "url": "https://github.com/ruby/typeprof/commit/e5082b8c2fc3309c38971d179f439a739cfb37bc"
+        },
+        "date": 1798269735705,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 3.8,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 2.96,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 23.54,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 60.68,
             "unit": "s"
           }
         ]
