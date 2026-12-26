@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798274858444,
+  "lastUpdate": 1798274858624,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -4249,6 +4249,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/e5082b8c2fc3309c38971d179f439a739cfb37bc"
         },
         "date": 1798269736637,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "43022735356595029e1b2cd25312583a62e63364",
+          "message": "Remove methods of deleted RBS `attr_accessor` (#525)\n\nDeleting `attr_accessor` from an RBS file did not remove its methods, so\ncalls to them were not reported. Each edit of the file also added them\nagain, which duplicated diagnostics.\n\n`install0` alone does not commit the changes of a node, so there was\nnothing to roll back.",
+          "timestamp": "2026-12-26T17:45:24+09:00",
+          "tree_id": "9dbae0f93aaf7c1260d1a42829c75f6a06d6dc70",
+          "url": "https://github.com/ruby/typeprof/commit/43022735356595029e1b2cd25312583a62e63364"
+        },
+        "date": 1798274858601,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
