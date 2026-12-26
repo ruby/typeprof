@@ -1,0 +1,20 @@
+scenario/block/block_to_hash_with_kwargs.rb: Object#foo return: { :key => Integer, :callback => Proc } is not { key: Integer }
+scenario/flow/chain_or.rb: test.rb does not parse
+scenario/flow/while.rb: the program was stopped as it ran too long
+scenario/known-issues/alias-output.rb: test.rb:6: undefined method: C#greet
+scenario/known-issues/array-aref-range.rb: Object#bar return: [Integer, String] is not Integer | String
+scenario/known-issues/attr-with-visibility.rb: test.rb:10: undefined method: Foo#count=
+scenario/known-issues/case-in-local-assignment.rb: Object#foo return: :integer is not :string
+scenario/known-issues/cyclic-include.rb: error SystemStackError
+scenario/known-issues/data-define.rb: test.rb:2: undefined method: Bar#name
+scenario/known-issues/define-method-with-block.rb: test.rb:6: undefined method: C#hello
+scenario/known-issues/define-method-with-block.rb: test.rb:7: undefined method: C#double
+scenario/known-issues/inline-rbs-type-args-mismatch.rb: error NoMethodError
+scenario/known-issues/struct-new-as-superclass.rb: test.rb:3: undefined method: Point#x
+scenario/known-issues/struct-new-as-superclass.rb: test.rb:3: wrong type of arguments
+scenario/known-issues/struct.rb: test.rb:6: undefined method: Foo#private
+scenario/known-issues/truthiness-narrowing-false.rb: Object#foo return: false is not Integer
+scenario/misc/attr_writer.rb: Foo#get_x return: nil is not Integer
+scenario/regressions/singleton-type-param.rb: test.rb:3: failed to resolve overloads
+scenario/regressions/singleton-type-param.rb: test.rb:4: failed to resolve overloads
+scenario/service/rename2.rb: test.rb:7: undefined method: singleton(Foo)#+
