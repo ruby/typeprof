@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798279222407,
+  "lastUpdate": 1798529737594,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -2331,6 +2331,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 61.71,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "agarwalvikash209@gmail.com",
+            "name": "Vikash Agarwal",
+            "username": "vikashagarwal"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "5b0b841afe2a81f52726b4bfbdac73396edfa842",
+          "message": "Fix crash on `yield` in the default value of a parameter (#530)\n\nThe default values were installed before the block of the method, so\n`def foo(x = yield)` raised \"*given_block\" and the file was skipped.\n\nCo-authored-by: Vikash Agarwal <10206098+vikashagarwal@users.noreply.github.com>",
+          "timestamp": "2026-12-29T16:32:35+09:00",
+          "tree_id": "389aad1d33170cc8c1a467ab325b4dcc7ed4d80d",
+          "url": "https://github.com/ruby/typeprof/commit/5b0b841afe2a81f52726b4bfbdac73396edfa842"
+        },
+        "date": 1798529736891,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 5.46,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 4.01,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 32.66,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 79.44,
             "unit": "s"
           }
         ]
