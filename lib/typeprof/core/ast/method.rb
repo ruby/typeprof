@@ -274,17 +274,18 @@ module TypeProf::Core
           end
         end
 
+        # The default values below can contain `yield`
+        if block
+          block = @body.lenv.set_var(:"*given_block", block)
+        else
+          block = @body.lenv.new_var(:"*given_block", self)
+        end
+
         @opt_positional_defaults.zip(opt_positionals) do |expr, vtx|
           @changes.add_edge(genv, expr.install(genv), vtx)
         end
         @opt_keyword_defaults.zip(opt_keywords) do |expr, vtx|
           @changes.add_edge(genv, expr.install(genv), vtx)
-        end
-
-        if block
-          block = @body.lenv.set_var(:"*given_block", block)
-        else
-          block = @body.lenv.new_var(:"*given_block", self)
         end
 
         forward_opt_positionals = @opt_positionals.map { Vertex.new(self) }
