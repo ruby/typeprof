@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798621707157,
+  "lastUpdate": 1798623287636,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -2727,6 +2727,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 60.67,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "212f24c0fc2d2ecd44e2156723be11edcadf1664",
+          "message": "Fix infinite loop on a record type in RBS (#539)\n\nThe analysis never finished if a method declared as\n`({ a: Integer }) -> { a: Integer }` returned its argument. It also\nhappened without any user-written RBS, because NilClass#to_h is declared\nas `() -> {}`:\n\n    def options(node)\n      return unless node\n      node.options || options(node.parent).to_h\n    end\n\nEach run of a box created a new vertex for the keys of the record, and\nthus a new type for the same record. When the record flowed back into the\nbox, it re-ran the box forever. Share one vertex for the keys, like\nGlobalEnv#untyped_arg.",
+          "timestamp": "2026-12-30T18:32:25+09:00",
+          "tree_id": "3c9bc528f235707da4494a46591ef874cebb2fa6",
+          "url": "https://github.com/ruby/typeprof/commit/212f24c0fc2d2ecd44e2156723be11edcadf1664"
+        },
+        "date": 1798623286879,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 3.99,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 3.09,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 24.12,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 61.25,
             "unit": "s"
           }
         ]
