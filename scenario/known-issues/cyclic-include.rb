@@ -20,10 +20,13 @@ SystemStackError
 
 ## assert
 module A
+  include B
 end
 module B
+  include A
 end
 module A
+  include B
 end
 class C
   include A

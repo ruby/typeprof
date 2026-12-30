@@ -11,7 +11,9 @@ def f = Foo.helper
 
 ## assert
 module Foo
+  extend Foo::Util
   module Util
+    include Foo
     def helper: -> String
   end
 end
