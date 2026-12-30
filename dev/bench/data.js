@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798626898902,
+  "lastUpdate": 1798626899078,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -5833,6 +5833,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/590961b065bc1dec2f859d2f851d8c6afa5cdf5c"
         },
         "date": 1798626083946,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "a3dae40c1a139a2d499545afcb12dc72428f68ed",
+          "message": "Define methods for `private attr_reader :foo` (#543)\n\n`private attr_reader :foo` did not define `foo`, so calling it was\nreported as an undefined method. `attr_reader` was handled only when it\nwas written directly in a class body, not as an argument. Handle it in\nthe arguments of `private`, `public` and `protected` too.\n\nWith this change, `private attr_accessor` without arguments would crash\nthe language server while typing, as `attr_accessor` alone already did.\nCheck the arguments of `attr_writer` and `attr_accessor`, in the same\nway as `attr_reader`.",
+          "timestamp": "2026-12-30T19:32:42+09:00",
+          "tree_id": "cb7d737bebb189802b3a90efa4980a4cf648d15c",
+          "url": "https://github.com/ruby/typeprof/commit/a3dae40c1a139a2d499545afcb12dc72428f68ed"
+        },
+        "date": 1798626899052,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
