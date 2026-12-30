@@ -12,4 +12,5 @@ Foo.new.bar(1)
 ## assert
 class Foo
   def foo: (Integer) -> Integer
+  alias bar foo
 end
