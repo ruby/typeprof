@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798614454322,
+  "lastUpdate": 1798615661966,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -2551,6 +2551,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 73.94,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f1e1d9cee06a9fc2a898c0e9e3d833042b00265a",
+          "message": "Close `class Object` before a top-level constant (#535)\n\nWhen a constant followed a top-level method, it was printed before the\n`end` of `class Object`. The constant was declared as `Object::X`\ninstead of `X`.\n\nClose `class Object` first, as is already done for classes and modules.",
+          "timestamp": "2026-12-30T16:25:29+09:00",
+          "tree_id": "a7b80b0bba86240889f6610679ff0bd579eeaebd",
+          "url": "https://github.com/ruby/typeprof/commit/f1e1d9cee06a9fc2a898c0e9e3d833042b00265a"
+        },
+        "date": 1798615661533,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 3.78,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 3.05,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 23.29,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 60.49,
             "unit": "s"
           }
         ]
