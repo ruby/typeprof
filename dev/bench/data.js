@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798626083973,
+  "lastUpdate": 1798626898902,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -2903,6 +2903,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 62.11,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "a3dae40c1a139a2d499545afcb12dc72428f68ed",
+          "message": "Define methods for `private attr_reader :foo` (#543)\n\n`private attr_reader :foo` did not define `foo`, so calling it was\nreported as an undefined method. `attr_reader` was handled only when it\nwas written directly in a class body, not as an argument. Handle it in\nthe arguments of `private`, `public` and `protected` too.\n\nWith this change, `private attr_accessor` without arguments would crash\nthe language server while typing, as `attr_accessor` alone already did.\nCheck the arguments of `attr_writer` and `attr_accessor`, in the same\nway as `attr_reader`.",
+          "timestamp": "2026-12-30T19:32:42+09:00",
+          "tree_id": "cb7d737bebb189802b3a90efa4980a4cf648d15c",
+          "url": "https://github.com/ruby/typeprof/commit/a3dae40c1a139a2d499545afcb12dc72428f68ed"
+        },
+        "date": 1798626898243,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 3.87,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 2.98,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 23.08,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 59.02,
             "unit": "s"
           }
         ]
