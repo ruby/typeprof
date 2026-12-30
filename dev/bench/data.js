@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798626899078,
+  "lastUpdate": 1798630957482,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -2947,6 +2947,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 59.02,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "858611d89bb9965a7ee51df0ffc48e440dad632b",
+          "message": "Fix crash on `include` and `extend` without arguments (#544)\n\nThe language server crashed while typing `include Foo` in a class body,\nbecause `include` without arguments raised NoMethodError:\n\n    class Foo\n      include\n    end\n\nIncludeMetaNode and ExtendMetaNode require arguments. Create them only\nwhen arguments are given, in the same way as `attr_reader`. Otherwise,\nhandle it as a normal method call, which is reported as \"wrong type of\narguments\". Ruby raises ArgumentError for it.",
+          "timestamp": "2026-12-30T20:40:47+09:00",
+          "tree_id": "b4b557617481ccd2e2972b89e538072116765e6a",
+          "url": "https://github.com/ruby/typeprof/commit/858611d89bb9965a7ee51df0ffc48e440dad632b"
+        },
+        "date": 1798630956618,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 2.84,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 2.4,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 17.59,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 45.2,
             "unit": "s"
           }
         ]
