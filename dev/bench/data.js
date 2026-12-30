@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798609005572,
+  "lastUpdate": 1798609005796,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -4777,6 +4777,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/5b0b841afe2a81f52726b4bfbdac73396edfa842"
         },
         "date": 1798529737781,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "bffeef2702561df5f6da700001797a62b725f316",
+          "message": "Run the benchmark on Ruby 4.0 in pull requests (#532)\n\nThe benchmark fails in pull requests since CI started to use Ruby 4.1.\nIt analyzes rubygems.org with its gems as of 2026-09-01, and datadog,\none of them, did not support Ruby 4.1 at that time.\n\nRuby 4.0 is the version the benchmark workflow uses on master.",
+          "timestamp": "2026-12-30T14:34:05+09:00",
+          "tree_id": "9fe63f108d625c6c2055d81d28c000efb2a035b3",
+          "url": "https://github.com/ruby/typeprof/commit/bffeef2702561df5f6da700001797a62b725f316"
+        },
+        "date": 1798609005762,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
