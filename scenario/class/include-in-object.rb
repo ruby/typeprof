@@ -48,3 +48,21 @@ end
 class Object < BasicObject
   include DSL
 end
+
+## update
+# `Object` includes `Kernel`, so it also has the methods of `WarningPrefix`
+module WarningPrefix
+  def warn(message) = $stderr.puts("[app] #{message}")
+end
+
+module Kernel
+  prepend WarningPrefix
+end
+
+## assert
+module WarningPrefix : BasicObject
+  def warn: (untyped) -> nil
+end
+module Kernel
+  prepend WarningPrefix
+end

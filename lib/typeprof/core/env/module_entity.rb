@@ -477,6 +477,8 @@ module TypeProf::Core
       end
 
       if any_updated
+        # Restore the order of `prepend`, because modules may be resolved in a different order
+        @prepended_modules = @prepended_modules.slice(*@prepend_decls, *@prepend_defs)
         @subclass_checks.each do |mcall_box|
           genv.add_run(mcall_box)
         end

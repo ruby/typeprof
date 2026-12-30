@@ -1070,6 +1070,10 @@ module TypeProf::Core
         alias_limit = 0
         while ty
           unless skip
+            me = ty.mod.get_method(ty.is_a?(Type::Singleton), mid)
+            # Needed even if a prepended module has the method, to rerun this box when `prepend` is removed
+            changes.add_depended_method_entity(me) if changes
+
             # First check prepended modules
             if !ty.is_a?(Type::Singleton)
               if resolve_prepended_modules(genv, changes, base_ty_env, ty, mid) do |me, ty, mid|
@@ -1080,8 +1084,6 @@ module TypeProf::Core
             end
 
             # Then check the class/module itself
-            me = ty.mod.get_method(ty.is_a?(Type::Singleton), mid)
-            changes.add_depended_method_entity(me) if changes
             if !me.aliases.empty?
               mid = me.aliases.values.first
               alias_limit += 1

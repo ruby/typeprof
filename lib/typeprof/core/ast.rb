@@ -298,6 +298,11 @@ module TypeProf::Core
               return ExtendMetaNode.new(raw_node, lenv) if lenv.cref.scope_level == :metaclass
               return IncludeMetaNode.new(raw_node, lenv)
             end
+          when :prepend
+            # TODO: support `prepend` in `class << self`, which overrides singleton methods
+            if raw_node.arguments && lenv.cref.scope_level == :class
+              return PrependMetaNode.new(raw_node, lenv)
+            end
           when :extend
             if raw_node.arguments
               return ExtendMetaNode.new(raw_node, lenv)
