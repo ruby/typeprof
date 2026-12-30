@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798626083798,
+  "lastUpdate": 1798626083973,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -5745,6 +5745,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/a4609a7ea15d3be94ebca5b2db342da0dd06ac1b"
         },
         "date": 1798625285437,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "590961b065bc1dec2f859d2f851d8c6afa5cdf5c",
+          "message": "Treat `include` in `class << self` as `extend` (#542)\n\n`include Helpers` in `class << self` was recorded as an include of the\nclass itself, and it was also printed as `include Helpers`. The methods of\n`Helpers` were not found in singleton methods:\n\n    class Foo\n      class << self\n        include Helpers\n        def bar = helper # undefined method: singleton(Foo)#helper\n      end\n    end\n\nIt adds the methods to the singleton class, so it is equivalent to\n`extend Helpers` in the class.",
+          "timestamp": "2026-12-30T19:19:00+09:00",
+          "tree_id": "a67b5b6498310946fbb9eca821bfd36082b69946",
+          "url": "https://github.com/ruby/typeprof/commit/590961b065bc1dec2f859d2f851d8c6afa5cdf5c"
+        },
+        "date": 1798626083946,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
