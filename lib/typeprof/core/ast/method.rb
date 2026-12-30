@@ -156,6 +156,7 @@ module TypeProf::Core
         @rbs_method_type = AST.get_rbs_comment_before(raw_node, lenv)
 
         @singleton = singleton
+        @module_function = lenv.module_function
         @mid = mid
         @mid_code_range_loc = mid_code_range_loc
 
@@ -190,7 +191,7 @@ module TypeProf::Core
         @reusable = !use_result
       end
 
-      attr_reader :singleton, :mid
+      attr_reader :singleton, :module_function, :mid
 
       def mid_code_range
         @mid_code_range ||= @lenv.code_range_from_node(@mid_code_range_loc) if @mid_code_range_loc
@@ -219,6 +220,7 @@ module TypeProf::Core
       }
       def attrs = {
         singleton:,
+        module_function:,
         mid:,
         tbl:,
         req_positionals:,
@@ -335,7 +337,7 @@ module TypeProf::Core
         )
 
         @changes.add_method_def_box(genv, @lenv.cref.cpath, @singleton, @mid, f_args, @body.lenv.return_boxes)
-        if @lenv.module_function && !@singleton
+        if @module_function && !@singleton
           @changes.add_method_def_box(genv, @lenv.cref.cpath, true, @mid, f_args, @body.lenv.return_boxes)
         end
 
