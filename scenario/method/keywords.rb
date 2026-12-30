@@ -73,3 +73,15 @@ foo(a: '', b: 1, c: true)
 class Object
   def foo: (a: String, ?b: Integer, **true) -> { c: true }
 end
+
+## update
+def foo(k:, **o)
+  k
+end
+
+foo(k: 1)
+
+## assert
+class Object
+  def foo: (k: Integer, **untyped) -> Integer
+end
