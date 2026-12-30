@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798634339744,
+  "lastUpdate": 1798636815736,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -3123,6 +3123,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 69.4,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "7a1ea3f68e4795f09a05098b70972f8cc532b234",
+          "message": "Output type arguments of superclasses and mixins (#548)\n\nThe output was not valid RBS when a class inherited from a generic class,\nor included or extended a generic module:\n\n    class Headers < Hash\n    end\n    class CookieJar\n      include Enumerable\n    end\n\n`Hash` has two type parameters in the core RBS, so a subclass must pass two\ntype arguments. TypeProf printed only the name, and `rbs validate` failed\nwith InvalidTypeApplicationError. Print `untyped` for each type parameter,\nsuch as `Hash[untyped, untyped]`.\n\nHowever, the class itself may already be declared in RBS with other type\narguments:\n\n    class Profiles < Hash[Symbol, Array[String]]\n    end\n\nRBS does not allow declarations of a class to have different superclasses,\nso `Hash[untyped, untyped]` would be a SuperclassMismatchError here. Print\nthe type arguments written in RBS instead.\n\nSigClassNode keeps the original RBS types for this, because `show` of its\n`superclass_args` prints `Array[String]` as `Array[...]`.",
+          "timestamp": "2026-12-30T22:17:28+09:00",
+          "tree_id": "48e86d93de8b4c346294b091d98da22b76332a36",
+          "url": "https://github.com/ruby/typeprof/commit/7a1ea3f68e4795f09a05098b70972f8cc532b234"
+        },
+        "date": 1798636814847,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 4.7,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 3.78,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 28.67,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 73.9,
             "unit": "s"
           }
         ]
