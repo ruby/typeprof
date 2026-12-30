@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798619769010,
+  "lastUpdate": 1798619769182,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -5305,6 +5305,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/6ebe18c332cfbb920d2f71c2c643a7af0dc5350f"
         },
         "date": 1798617281005,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "277921288a0e383463d17a20a7ab9ff02bf372c2",
+          "message": "Output `module` for `class << Mod` of a module (#538)\n\n`class << M` outside of `module M` was printed as `class M`, even if `M` is\na module. This conflicted with the declaration of `module M` and made the\nRBS invalid.\n\nPrint `module M` if `M` is defined or declared as a module. A module cannot\nbe identified by the lack of a superclass, because a class whose superclass\nis unknown does not have one either.",
+          "timestamp": "2026-12-30T17:33:47+09:00",
+          "tree_id": "6d14389050dfb06741a6b53ec1a1544a9baa22cb",
+          "url": "https://github.com/ruby/typeprof/commit/277921288a0e383463d17a20a7ab9ff02bf372c2"
+        },
+        "date": 1798619769155,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
