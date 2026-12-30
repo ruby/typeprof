@@ -494,7 +494,11 @@ module TypeProf::Core
                 out << "end"
                 stack.pop
               end
-              out << "  " * stack.size + "module #{ format_declared_module(node.static_cpath, stack) }"
+              s = "module #{ format_declared_module(node.static_cpath, stack) }"
+              mod = @genv.resolve_cpath(node.static_cpath)
+              # RBS assumes Object if the self type is omitted, which is circular if Object includes the module
+              s << " : BasicObject" if mod.self_types.empty? && @genv.mod_object.included_modules.value?(mod)
+              out << "  " * stack.size + s
               stack.push(node)
             else
               stack.pop
