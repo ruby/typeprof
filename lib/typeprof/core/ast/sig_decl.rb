@@ -143,15 +143,18 @@ module TypeProf::Core
           name = superclass.name
           @superclass_cpath = name.namespace.path + [name.name]
           @superclass_toplevel = name.namespace.absolute?
+          # Used to print the arguments as written; `show` prints `Array[String]` as `Array[...]`
+          @raw_superclass_args = superclass.args
           @superclass_args = superclass.args.map {|arg| AST.create_rbs_type(arg, @header_lenv) }
         else
           @superclass_cpath = nil
           @superclass_toplevel = nil
+          @raw_superclass_args = nil
           @superclass_args = nil
         end
       end
 
-      attr_reader :superclass_cpath, :superclass_toplevel, :superclass_args
+      attr_reader :superclass_cpath, :superclass_toplevel, :raw_superclass_args, :superclass_args
 
       def subnodes
         super.merge!({ superclass_args: })

@@ -33,7 +33,7 @@ class StringifyKeyHash < Hash
 end
 
 ## assert
-class StringifyKeyHash < Hash
+class StringifyKeyHash < Hash[untyped, untyped]
   def []: (untyped) -> untyped
 end
 
