@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798617281033,
+  "lastUpdate": 1798619769010,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -2639,6 +2639,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 64.56,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "277921288a0e383463d17a20a7ab9ff02bf372c2",
+          "message": "Output `module` for `class << Mod` of a module (#538)\n\n`class << M` outside of `module M` was printed as `class M`, even if `M` is\na module. This conflicted with the declaration of `module M` and made the\nRBS invalid.\n\nPrint `module M` if `M` is defined or declared as a module. A module cannot\nbe identified by the lack of a superclass, because a class whose superclass\nis unknown does not have one either.",
+          "timestamp": "2026-12-30T17:33:47+09:00",
+          "tree_id": "6d14389050dfb06741a6b53ec1a1544a9baa22cb",
+          "url": "https://github.com/ruby/typeprof/commit/277921288a0e383463d17a20a7ab9ff02bf372c2"
+        },
+        "date": 1798619768043,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 3.81,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 3.04,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 23.33,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 59.53,
             "unit": "s"
           }
         ]
