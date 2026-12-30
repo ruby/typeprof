@@ -556,6 +556,10 @@ module TypeProf::Core
                 # Use the assigned value for a single write so a same-named class
                 # or module (e.g. declared in RBS) is not mixed in; union the types otherwise.
                 ret = cdef.defs.size > 1 ? cdef.vtx : node.ret
+                if stack == [:toplevel]
+                  out << "end"
+                  stack.pop
+                end
                 out << "  " * stack.size + "#{ format_declared_const_path(node.static_cpath, stack) }: #{ ret.show }"
               end
             end
