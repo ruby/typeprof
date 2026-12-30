@@ -552,9 +552,11 @@ module TypeProf::Core
             if event == :enter
               unless seen_consts.include?(node.static_cpath)
                 seen_consts << node.static_cpath
+                # RBS cannot declare a constant with the same name as a class or module
+                next unless @genv.resolve_cpath(node.static_cpath).module_defs.empty?
                 cdef = @genv.resolve_const(node.static_cpath)
                 # Use the assigned value for a single write so a same-named class
-                # or module (e.g. declared in RBS) is not mixed in; union the types otherwise.
+                # or module declared in RBS is not mixed in; union the types otherwise.
                 ret = cdef.defs.size > 1 ? cdef.vtx : node.ret
                 if stack == [:toplevel]
                   out << "end"
