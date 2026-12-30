@@ -475,6 +475,17 @@ module TypeProf::Core
       sc_path
     end
 
+    def format_superclass_args(mod, superclass)
+      # RBS does not allow declarations of a class to have different superclass arguments
+      decl = mod.module_decls.to_a.grep(AST::SigClassNode).find(&:superclass_cpath)
+      return format_untyped_args(superclass) unless decl
+      decl.raw_superclass_args.empty? ? "" : "[#{ decl.raw_superclass_args.join(", ") }]"
+    end
+
+    def format_untyped_args(mod)
+      mod.type_params.empty? ? "" : "[#{ mod.type_params.map { "untyped" }.join(", ") }]"
+    end
+
     def superclass_source_is_toplevel?(const_node)
       return false unless const_node.is_a?(AST::ConstantReadNode)
       return true if const_node.toplevel
@@ -525,7 +536,7 @@ module TypeProf::Core
               elsif superclass == nil
                 s << " # failed to identify its superclass"
               elsif superclass.cpath != []
-                s << " < #{ format_superclass_path(node, superclass) }"
+                s << " < #{ format_superclass_path(node, superclass) }#{ format_superclass_args(mod, superclass) }"
               end
               if stack == [:toplevel]
                 out << "end"
@@ -535,12 +546,12 @@ module TypeProf::Core
               stack.push(node)
               mod.included_modules.each do |inc_def, inc_mod|
                 if inc_def.is_a?(AST::ConstantReadNode) && inc_def.lenv.path == path
-                  out << "  " * stack.size + "include #{ inc_mod.show_cpath }"
+                  out << "  " * stack.size + "include #{ inc_mod.show_cpath }#{ format_untyped_args(inc_mod) }"
                 end
               end
               mod.extended_modules.each do |ext_def, ext_mod|
                 if ext_def.is_a?(AST::ConstantReadNode) && ext_def.lenv.path == path
-                  out << "  " * stack.size + "extend #{ ext_mod.show_cpath }"
+                  out << "  " * stack.size + "extend #{ ext_mod.show_cpath }#{ format_untyped_args(ext_mod) }"
                 end
               end
               # Output method definitions from meta nodes (StructNewNode etc.)

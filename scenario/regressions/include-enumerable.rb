@@ -12,7 +12,7 @@ end
 
 ## assert
 class Foo
-  include Enumerable
+  include Enumerable[untyped]
   def foo: -> Array[untyped]
 end
 

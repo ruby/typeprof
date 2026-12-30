@@ -16,7 +16,7 @@ def test
 end
 
 ## assert
-class Sub < Gen
+class Sub < Gen[untyped]
 end
 class Object
   def test: -> String
