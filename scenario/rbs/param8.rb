@@ -24,7 +24,7 @@ def check
 end
 
 ## assert
-class Foo
+class Foo[X]
   def initialize: (var[X]) -> void
   def get_x: -> var[X]
 end

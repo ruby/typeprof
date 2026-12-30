@@ -15,6 +15,7 @@ module TypeProf::Core
         # TODO: decl.type_params
         # TODO: decl.super_class.args
         # TODO?: param.variance, param.unchecked, param.upper_bound
+        @type_params = raw_decl.type_params
         @params = raw_decl.type_params.map {|param| param.name }
         sig_type_params = [@cpath, @params]
         # The header (default types, self types, and superclass arguments) is
@@ -31,7 +32,7 @@ module TypeProf::Core
         end
       end
 
-      attr_reader :cpath, :members, :params, :params_default_types
+      attr_reader :cpath, :members, :type_params, :params, :params_default_types
 
       def subnodes = { members:, params_default_types: }
       def attrs = { cpath:, params: }

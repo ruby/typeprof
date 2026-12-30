@@ -10,7 +10,7 @@ class Foo
 end
 
 ## assert: test.rb
-class Foo
+class Foo[X]
   def foo: (var[X]) -> Object?
 end
 
@@ -23,7 +23,7 @@ class Foo
 end
 
 ## assert: test.rb
-class Foo
+class Foo[X]
   def foo: (var[X]) -> Object?
 end
 
@@ -43,6 +43,6 @@ class Foo
 end
 
 ## assert: test.rb
-class Foo
+class Foo[X]
   def foo: (var[X]) -> var[X]
 end
