@@ -76,6 +76,12 @@ module TypeProf::Core
       new_boxes[key] ||= MethodCallBox.new(@node, genv, recv, mid, a_args, subclasses, suppress_errors: suppress_errors, unresolved_recv: unresolved_recv)
     end
 
+    # Reuse the box of the previous run; recreating it may re-run `send` forever
+    def add_send_box(genv, recv_ty, mid, a_args)
+      key = [:mcall, recv_ty, mid, a_args.positionals, a_args.splat_flags, a_args.keywords, a_args.block]
+      new_boxes[key] ||= boxes.delete(key) || MethodCallBox.new(@node, genv, Source.new(recv_ty), mid, a_args, false)
+    end
+
     def add_escape_box(genv, a_ret)
       key = [:return, a_ret]
       new_boxes[key] ||= EscapeBox.new(@node, genv, a_ret)

@@ -219,8 +219,7 @@ module TypeProf::Core
 
             method_name_vtx.each_type do |sym_ty|
               if sym_ty.is_a?(Type::Symbol)
-                recv = Source.new(ty)
-                box = changes.add_method_call_box(@genv, recv, sym_ty.sym, send_a_args, false)
+                box = changes.add_send_box(@genv, ty, sym_ty.sym, send_a_args)
                 changes.add_edge(@genv, box.ret, ret)
               end
             end
@@ -234,8 +233,7 @@ module TypeProf::Core
 
             elem_vtx.each_type do |sym_ty|
               if sym_ty.is_a?(Type::Symbol)
-                recv = Source.new(ty)
-                box = changes.add_method_call_box(@genv, recv, sym_ty.sym, send_a_args, false)
+                box = changes.add_send_box(@genv, ty, sym_ty.sym, send_a_args)
                 changes.add_edge(@genv, box.ret, ret)
               end
             end
@@ -252,8 +250,7 @@ module TypeProf::Core
         )
         a_args.positionals[0].each_type do |sym_ty|
           if sym_ty.is_a?(Type::Symbol)
-            recv = Source.new(ty)
-            box = changes.add_method_call_box(@genv, recv, sym_ty.sym, send_a_args, false)
+            box = changes.add_send_box(@genv, ty, sym_ty.sym, send_a_args)
             changes.add_edge(@genv, box.ret, ret)
           end
         end
