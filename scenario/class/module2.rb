@@ -32,11 +32,13 @@ module M1
   def foo: (:test) -> nil
 end
 module M2
+  include M1
 end
 module M3
   def bar: (:test) -> nil
 end
 module M4
+  include M3
   def foo: (:test) -> nil
 end
 class C

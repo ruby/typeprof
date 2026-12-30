@@ -15,4 +15,5 @@ module Foo
   end
 end
 module Baz
+  include Foo
 end

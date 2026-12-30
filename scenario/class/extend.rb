@@ -68,10 +68,30 @@ module Inner
   def deep: -> Float
 end
 module Outer
+  include Inner
 end
 class C
   extend Outer
 end
 class Object
   def f: -> Float
+end
+
+## update
+module Helpers
+  def shout(s) = s.upcase
+end
+
+module App
+  extend Helpers
+end
+
+App.shout("hi")
+
+## assert
+module Helpers
+  def shout: (String) -> String
+end
+module App
+  extend Helpers
 end

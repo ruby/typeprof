@@ -486,6 +486,22 @@ module TypeProf::Core
       mod.type_params.empty? ? "" : "[#{ mod.type_params.map { "untyped" }.join(", ") }]"
     end
 
+    def format_mixins(mod, path)
+      { "include" => mod.included_modules, "extend" => mod.extended_modules }.flat_map do |keyword, mixins|
+        mixins.filter_map do |mixin_def, mixin|
+          next unless mixin_def.is_a?(AST::ConstantReadNode) && mixin_def.lenv.path == path
+          "#{ keyword } #{ mixin.show_cpath }#{ format_untyped_args(mixin) }"
+        end
+      end
+    end
+
+    def included_in_object?(mod)
+      @genv.each_included_module(@genv.mod_object) do |inc_mod|
+        return true if inc_mod == mod
+      end
+      false
+    end
+
     def superclass_source_is_toplevel?(const_node)
       return false unless const_node.is_a?(AST::ConstantReadNode)
       return true if const_node.toplevel
@@ -508,9 +524,10 @@ module TypeProf::Core
               s = "module #{ format_declared_module(node.static_cpath, stack) }"
               mod = @genv.resolve_cpath(node.static_cpath)
               # RBS assumes Object if the self type is omitted, which is circular if Object includes the module
-              s << " : BasicObject" if mod.self_types.empty? && @genv.mod_object.included_modules.value?(mod)
+              s << " : BasicObject" if mod.self_types.empty? && included_in_object?(mod)
               out << "  " * stack.size + s
               stack.push(node)
+              format_mixins(mod, path).each {|line| out << "  " * stack.size + line }
             else
               stack.pop
               out << "  " * stack.size + "end"
@@ -544,16 +561,7 @@ module TypeProf::Core
               end
               out << "  " * stack.size + s
               stack.push(node)
-              mod.included_modules.each do |inc_def, inc_mod|
-                if inc_def.is_a?(AST::ConstantReadNode) && inc_def.lenv.path == path
-                  out << "  " * stack.size + "include #{ inc_mod.show_cpath }#{ format_untyped_args(inc_mod) }"
-                end
-              end
-              mod.extended_modules.each do |ext_def, ext_mod|
-                if ext_def.is_a?(AST::ConstantReadNode) && ext_def.lenv.path == path
-                  out << "  " * stack.size + "extend #{ ext_mod.show_cpath }#{ format_untyped_args(ext_mod) }"
-                end
-              end
+              format_mixins(mod, path).each {|line| out << "  " * stack.size + line }
               # Output method definitions from meta nodes (StructNewNode etc.)
               node.boxes(:mdef) do |mdef|
                 # A user-written method overrides the generated one
