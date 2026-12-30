@@ -47,6 +47,9 @@ module TypeProf::Core
       # every run, so a box that uses it is re-run forever.
       @untyped_arg = Source.new
 
+      # The vertex for record keys, shared for the same reason as @untyped_arg
+      @record_key = Source.new(@symbol_type)
+
       @run_count = 0
     end
 
@@ -57,7 +60,7 @@ module TypeProf::Core
     attr_reader :obj_type, :nil_type, :true_type, :false_type, :str_type
     attr_reader :int_type, :float_type, :rational_type, :complex_type
     attr_reader :proc_type, :symbol_type, :method_type, :set_type, :regexp_type
-    attr_reader :bot_type, :untyped_arg
+    attr_reader :bot_type, :untyped_arg, :record_key
 
     def gen_ary_type(elem_vtx)
       Type::Instance.new(self, @mod_ary, [elem_vtx])
