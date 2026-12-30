@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798615661966,
+  "lastUpdate": 1798615662141,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -5129,6 +5129,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/0ec22229a3ddca9b4ffaa42500a87348bc7d7049"
         },
         "date": 1798614454287,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f1e1d9cee06a9fc2a898c0e9e3d833042b00265a",
+          "message": "Close `class Object` before a top-level constant (#535)\n\nWhen a constant followed a top-level method, it was printed before the\n`end` of `class Object`. The constant was declared as `Object::X`\ninstead of `X`.\n\nClose `class Object` first, as is already done for classes and modules.",
+          "timestamp": "2026-12-30T16:25:29+09:00",
+          "tree_id": "a7b80b0bba86240889f6610679ff0bd579eeaebd",
+          "url": "https://github.com/ruby/typeprof/commit/f1e1d9cee06a9fc2a898c0e9e3d833042b00265a"
+        },
+        "date": 1798615662118,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
