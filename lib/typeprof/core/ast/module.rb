@@ -118,9 +118,9 @@ module TypeProf::Core
       end
 
       def define0(genv)
-        if @static_cpath && @superclass_cpath
+        if @superclass_cpath
           const = @superclass_cpath.define(genv)
-          const.followers << genv.resolve_cpath(@static_cpath) if const
+          const.followers << genv.resolve_cpath(@static_cpath) if const && @static_cpath
         end
         super(genv)
       end
