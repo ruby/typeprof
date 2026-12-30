@@ -6,6 +6,6 @@ class Array
 end
 
 ## assert
-class Array
+class Array[unchecked out E]
   def quote: -> Array[untyped]
 end

@@ -422,6 +422,14 @@ module TypeProf::Core
       end
     end
 
+    def format_declared_module(cpath, stack)
+      s = format_declared_const_path(cpath, stack)
+      # RBS requires every declaration of a class to have the same type parameters
+      decl = @genv.resolve_cpath(cpath).module_decls.to_a.first
+      s << "[#{ decl.type_params.join(", ") }]" if decl && !decl.type_params.empty?
+      s
+    end
+
     def format_declared_const_path(cpath, stack)
       scope_cpath =
         stack.reverse_each.find do |entry|
@@ -486,7 +494,7 @@ module TypeProf::Core
                 out << "end"
                 stack.pop
               end
-              out << "  " * stack.size + "module #{ format_declared_const_path(node.static_cpath, stack) }"
+              out << "  " * stack.size + "module #{ format_declared_module(node.static_cpath, stack) }"
               stack.push(node)
             else
               stack.pop
@@ -499,7 +507,7 @@ module TypeProf::Core
             next if node.is_a?(AST::SingletonClassNode) && (scope.is_a?(AST::ClassNode) || scope.is_a?(AST::ModuleNode)) && node.static_cpath == scope.static_cpath
 
             if event == :enter
-              s = "class #{ format_declared_const_path(node.static_cpath, stack) }"
+              s = "class #{ format_declared_module(node.static_cpath, stack) }"
               mod = @genv.resolve_cpath(node.static_cpath)
               superclass = mod.superclass
               # The base class is not shown; its members are printed inline
@@ -509,7 +517,7 @@ module TypeProf::Core
               if node.is_a?(AST::SingletonClassNode) &&
                  (mod.module_defs.to_a.any?(AST::ModuleNode) || mod.module_decls.to_a.any?(AST::SigModuleNode))
                 # `mod.module?` is also true for a class whose superclass is unknown
-                s = "module #{ format_declared_const_path(node.static_cpath, stack) }"
+                s = "module #{ format_declared_module(node.static_cpath, stack) }"
               elsif superclass == nil
                 s << " # failed to identify its superclass"
               elsif superclass.cpath != []
