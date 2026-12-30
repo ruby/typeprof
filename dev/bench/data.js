@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798630957619,
+  "lastUpdate": 1798631656293,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -2991,6 +2991,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 45.2,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "d9661b38e6051ba01947438df0b95bd323aeafe1",
+          "message": "Update singleton methods when `module_function` is edited (#545)\n\nAfter removing `module_function` from the following code, `Foo.bar` was\nstill defined. After adding it back, `Foo.bar` was still undefined.\n\n    module Foo\n      module_function\n\n      def bar = 42\n    end\n\nAn unchanged `def` reuses its previous result after an edit. Whether\n`module_function` precedes the `def` was only known during install, so\nthe AST diff could not see that it had changed.\n\nRecord it in DefNode when the AST is created, so that the diff compares\nit.",
+          "timestamp": "2026-12-30T20:52:10+09:00",
+          "tree_id": "d520b54b6cdf3bf5a2e7da971af60e15c9de03bb",
+          "url": "https://github.com/ruby/typeprof/commit/d9661b38e6051ba01947438df0b95bd323aeafe1"
+        },
+        "date": 1798631655586,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 3.77,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 2.73,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 21.77,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 53.19,
             "unit": "s"
           }
         ]
