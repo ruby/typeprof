@@ -315,9 +315,7 @@ module TypeProf::Core
               return AttrAccessorMetaNode.new(raw_node, lenv)
             end
           when :module_function
-            if raw_node.arguments.nil?
-              return ModuleFunctionMetaNode.new(raw_node, lenv)
-            end
+            return ModuleFunctionMetaNode.new(raw_node, lenv)
           end
         end
         CallNode.new(raw_node, lenv)

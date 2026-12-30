@@ -382,12 +382,13 @@ module TypeProf::Core
       @ivar_narrowings = {}
       @strict_const_scope = false
       @forward_args = forward_args
+      @module_function_mids = []
       @shadowed_vars = {}
       # [cpath, names] of the type parameters of the enclosing RBS declaration
       @sig_type_params = sig_type_params
     end
 
-    attr_reader :file_context, :cref, :locals, :return_boxes, :break_vtx, :next_boxes, :strict_const_scope, :sig_type_params
+    attr_reader :file_context, :cref, :locals, :return_boxes, :break_vtx, :next_boxes, :strict_const_scope, :sig_type_params, :module_function_mids
     attr_accessor :module_function, :forward_args, :shadowed_vars
 
     def path = @file_context&.path

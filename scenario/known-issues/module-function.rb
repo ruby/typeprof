@@ -18,6 +18,7 @@ end
 ## assert
 module M
   def foo: -> String
+  def self.foo: -> String
   def bar: -> String
 end
 
@@ -43,7 +44,9 @@ end
 ## assert
 module M
   def foo: -> String
+  def self.foo: -> String
   def bar: -> String
+  def self.bar: -> String
 end
 
 ## update

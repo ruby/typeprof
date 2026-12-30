@@ -267,10 +267,30 @@ module TypeProf::Core
     class ModuleFunctionMetaNode < Node
       def initialize(raw_node, lenv)
         super(raw_node, lenv)
-        lenv.module_function = true
+        @args = []
+        if raw_node.arguments
+          raw_node.arguments.arguments.each do |raw_arg|
+            raw_arg = raw_arg.expression if raw_arg.is_a?(Prism::SplatNode)
+            arg = AST.create_node(raw_arg, lenv)
+            case arg
+            when SymbolNode
+              lenv.module_function_mids << arg.lit
+            when DefNode
+              lenv.module_function_mids << arg.mid
+            end
+            @args << arg
+          end
+        else
+          lenv.module_function = true
+        end
       end
 
+      attr_reader :args
+
+      def subnodes = { args: }
+
       def install0(genv)
+        @args.each {|arg| arg.install(genv) }
         Source.new
       end
     end

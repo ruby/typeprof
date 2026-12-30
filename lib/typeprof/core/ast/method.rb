@@ -191,7 +191,10 @@ module TypeProf::Core
         @reusable = !use_result
       end
 
-      attr_reader :singleton, :module_function, :mid
+      attr_reader :singleton, :mid
+
+      # The names are not known in initialize: `module_function :foo` comes after `def foo`
+      def module_function = @module_function || @lenv.module_function_mids.include?(@mid)
 
       def mid_code_range
         @mid_code_range ||= @lenv.code_range_from_node(@mid_code_range_loc) if @mid_code_range_loc
@@ -337,7 +340,7 @@ module TypeProf::Core
         )
 
         @changes.add_method_def_box(genv, @lenv.cref.cpath, @singleton, @mid, f_args, @body.lenv.return_boxes)
-        if @module_function && !@singleton
+        if module_function && !@singleton
           @changes.add_method_def_box(genv, @lenv.cref.cpath, true, @mid, f_args, @body.lenv.return_boxes)
         end
 
