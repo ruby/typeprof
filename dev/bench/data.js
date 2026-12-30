@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798633614595,
+  "lastUpdate": 1798633614756,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -6097,6 +6097,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/d9661b38e6051ba01947438df0b95bd323aeafe1"
         },
         "date": 1798631656423,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "0e48e414fd61f846fd0fb18305ceb6e0a86b770b",
+          "message": "Fix infinite recursion when a module included in Object is removed (#546)\n\nWhen a module included in Object is removed in an editor, the analysis\nraised SystemStackError. The removed module inherits from Object while\nObject still includes it, so `child_modules` forms a cycle until the\n`include` is resolved again.\n\n`on_inner_modules_changed` had no guard against a cycle. The guard of\n`on_ancestors_updated` stopped only at the module it started from, but when\ntwo modules are removed at once, it can meet a cycle that does not contain\nthat module. Skip the modules already visited in both methods.",
+          "timestamp": "2026-12-30T21:24:56+09:00",
+          "tree_id": "cdf3a1e390198dc623a8c3904e18638236f97dfa",
+          "url": "https://github.com/ruby/typeprof/commit/0e48e414fd61f846fd0fb18305ceb6e0a86b770b"
+        },
+        "date": 1798633614731,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
