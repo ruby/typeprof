@@ -93,9 +93,12 @@ module TypeProf::Core
       !@module_decls.empty? || !@module_defs.empty? || !@alias_decls.empty?
     end
 
-    def on_inner_modules_changed(genv, changed_cname)
+    def on_inner_modules_changed(genv, changed_cname, visited = Set.empty)
+      # A removed module forms a cycle if Object still includes it
+      return if visited.include?(self)
+      visited << self
       @child_modules.each_key do |child_mod|
-        child_mod.on_inner_modules_changed(genv, changed_cname)
+        child_mod.on_inner_modules_changed(genv, changed_cname, visited)
       end
       if @static_reads[changed_cname]
         @static_reads[changed_cname].each do |static_read|
@@ -477,14 +480,15 @@ module TypeProf::Core
         @subclass_checks.each do |mcall_box|
           genv.add_run(mcall_box)
         end
-        on_ancestors_updated(genv, nil)
+        on_ancestors_updated(genv)
       end
     end
 
-    def on_ancestors_updated(genv, base_mod)
+    def on_ancestors_updated(genv, visited = Set.empty)
       # `include` and `extend` can form a cycle in valid Ruby
-      return if base_mod == self
-      @child_modules.each_key {|child_mod| child_mod.on_ancestors_updated(genv, base_mod || self) }
+      return if visited.include?(self)
+      visited << self
+      @child_modules.each_key {|child_mod| child_mod.on_ancestors_updated(genv, visited) }
       @static_reads.each_value do |static_reads|
         static_reads.each do |static_read|
           genv.add_static_eval_queue(:static_read_changed, static_read)
