@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798619769182,
+  "lastUpdate": 1798621706988,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -2683,6 +2683,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 59.53,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "5886ada4d436bcf6b8bdbdd69a95b58fcd8cf369",
+          "message": "Do not output a constant with the same name as a class (#537)\n\nWhen a constant had the same name as a class, both were printed:\n\n    Reader: (singleton(File) | singleton(Reader))\n    class Reader\n    end\n\nRBS cannot declare the same name twice, so this was a\nDuplicatedDeclarationError. Print only the class, because printing only\nthe constant would lose its methods.\n\nOnly classes and modules defined in Ruby are checked. A class declared\nonly in RBS is not printed, so its constant is still needed.\n\nThe scenario for absolute constant paths expected the invalid output.",
+          "timestamp": "2026-12-30T18:06:01+09:00",
+          "tree_id": "643a0e5f61ed8458504a669150c34d33dcbad6e9",
+          "url": "https://github.com/ruby/typeprof/commit/5886ada4d436bcf6b8bdbdd69a95b58fcd8cf369"
+        },
+        "date": 1798621706020,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 3.95,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 3.05,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 23.94,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 60.67,
             "unit": "s"
           }
         ]
