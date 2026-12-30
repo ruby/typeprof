@@ -265,8 +265,12 @@ module TypeProf::Core
       end
     end
     class ModuleFunctionMetaNode < Node
+      def initialize(raw_node, lenv)
+        super(raw_node, lenv)
+        lenv.module_function = true
+      end
+
       def install0(genv)
-        @lenv.module_function = true
         Source.new
       end
     end
