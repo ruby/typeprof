@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798633614756,
+  "lastUpdate": 1798634339528,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -3079,6 +3079,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 49.76,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "d4db92ea03ca6349810f6f1441c0e69545ea5cd0",
+          "message": "Output a self type for a module included in `Object` (#547)\n\nThe output was not valid RBS when a module was included in `Object`:\n\n    module Tryable\n      def try: (untyped) -> untyped\n    end\n    class Object < BasicObject\n      include Tryable\n    end\n\nIf the self type of a module is omitted, RBS assumes `Object`. This means\nthat `Tryable` needs `Object`, while `Object` includes `Tryable`, so\n`rbs validate` failed with RecursiveAncestorError.\n\nPrint `module Tryable : BasicObject`, in the same way as the core RBS\ndeclares `Kernel`. A module that already has a self type in RBS is printed\nas before.",
+          "timestamp": "2026-12-30T21:36:29+09:00",
+          "tree_id": "f506e98fc6eb7ec54c598fce2c1cf0aa3f67c8b9",
+          "url": "https://github.com/ruby/typeprof/commit/d4db92ea03ca6349810f6f1441c0e69545ea5cd0"
+        },
+        "date": 1798634339130,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 4.44,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 3.68,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 27.91,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 69.4,
             "unit": "s"
           }
         ]
