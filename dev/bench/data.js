@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798611668852,
+  "lastUpdate": 1798614454094,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -2507,6 +2507,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 73.96,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "0ec22229a3ddca9b4ffaa42500a87348bc7d7049",
+          "message": "Close `class Object` before a top-level module (#534)\n\nWhen a module followed a top-level method, its `module` line was printed\nbefore the `end` of `class Object`. The module was declared as\n`Object::M` instead of `M`, so references to `M::Foo` made the RBS\ninvalid.\n\nClose `class Object` first, as is already done for classes.",
+          "timestamp": "2026-12-30T16:04:58+09:00",
+          "tree_id": "d3c82b652b53378d0c19ae32ae59c0482832a917",
+          "url": "https://github.com/ruby/typeprof/commit/0ec22229a3ddca9b4ffaa42500a87348bc7d7049"
+        },
+        "date": 1798614453552,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 4.63,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 3.81,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 27.57,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 73.94,
             "unit": "s"
           }
         ]
