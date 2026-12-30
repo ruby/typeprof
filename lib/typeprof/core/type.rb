@@ -26,7 +26,9 @@ module TypeProf::Core
     def self.extract_hash_value_type(s)
       begin
         type = RBS::Parser.parse_type(s)
-        collect_hash_value_types(type).uniq.join(" | ")
+        value_types = collect_hash_value_types(type).uniq
+        # An empty record has no value types
+        value_types.empty? ? "untyped" : value_types.join(" | ")
       rescue
         s
       end
