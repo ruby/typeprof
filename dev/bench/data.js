@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798623287636,
+  "lastUpdate": 1798623287819,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -5481,6 +5481,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/5886ada4d436bcf6b8bdbdd69a95b58fcd8cf369"
         },
         "date": 1798621707131,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "212f24c0fc2d2ecd44e2156723be11edcadf1664",
+          "message": "Fix infinite loop on a record type in RBS (#539)\n\nThe analysis never finished if a method declared as\n`({ a: Integer }) -> { a: Integer }` returned its argument. It also\nhappened without any user-written RBS, because NilClass#to_h is declared\nas `() -> {}`:\n\n    def options(node)\n      return unless node\n      node.options || options(node.parent).to_h\n    end\n\nEach run of a box created a new vertex for the keys of the record, and\nthus a new type for the same record. When the record flowed back into the\nbox, it re-ran the box forever. Share one vertex for the keys, like\nGlobalEnv#untyped_arg.",
+          "timestamp": "2026-12-30T18:32:25+09:00",
+          "tree_id": "3c9bc528f235707da4494a46591ef874cebb2fa6",
+          "url": "https://github.com/ruby/typeprof/commit/212f24c0fc2d2ecd44e2156723be11edcadf1664"
+        },
+        "date": 1798623287788,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
