@@ -482,11 +482,11 @@ module TypeProf::Core
         when AST::ModuleNode
           if node.static_cpath
             if event == :enter
-              out << "  " * stack.size + "module #{ format_declared_const_path(node.static_cpath, stack) }"
               if stack == [:toplevel]
                 out << "end"
                 stack.pop
               end
+              out << "  " * stack.size + "module #{ format_declared_const_path(node.static_cpath, stack) }"
               stack.push(node)
             else
               stack.pop
