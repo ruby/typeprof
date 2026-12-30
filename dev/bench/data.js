@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798609005796,
+  "lastUpdate": 1798609216875,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -2419,6 +2419,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 74.17,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "29a10545f5d7b52d0def688ca6e0d48ebe00c258",
+          "message": "Fix crash on a superclass of a non-static class (#531)\n\n`class x::Foo < Bar` raised a NoMethodError because `Bar` was installed\nwithout being defined. Define the superclass even if the class path is not\nstatic, so that errors in the superclass expression are still reported.",
+          "timestamp": "2026-12-30T14:37:43+09:00",
+          "tree_id": "f5448570e4f1bfb9ff55923ad2c5299293393ef9",
+          "url": "https://github.com/ruby/typeprof/commit/29a10545f5d7b52d0def688ca6e0d48ebe00c258"
+        },
+        "date": 1798609216472,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 4.91,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 3.64,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 28.5,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 70.48,
             "unit": "s"
           }
         ]
