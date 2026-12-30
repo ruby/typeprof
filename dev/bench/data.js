@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798615662141,
+  "lastUpdate": 1798617280848,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -2595,6 +2595,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 60.49,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "6ebe18c332cfbb920d2f71c2c643a7af0dc5350f",
+          "message": "Print `**untyped` when no extra keywords are passed (#536)\n\nWhen `def foo(k:, **o)` was only called as `foo(k: 1)`, its signature was\nprinted as `(k: Integer, **) -> Integer`. RBS requires a type after `**`,\nso the whole output could not be parsed.\n\nThe type of `o` is an empty record in this case, and it has no value types\nto print. Use `untyped`, which is already printed when `foo` is not called.",
+          "timestamp": "2026-12-30T16:52:18+09:00",
+          "tree_id": "dcf4452e6a66e18179ab6f6ecbc4abda0a388ab8",
+          "url": "https://github.com/ruby/typeprof/commit/6ebe18c332cfbb920d2f71c2c643a7af0dc5350f"
+        },
+        "date": 1798617280208,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 4.1,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 3.17,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 25.2,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 64.56,
             "unit": "s"
           }
         ]
