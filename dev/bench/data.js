@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798638725292,
+  "lastUpdate": 1798640673556,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -3211,6 +3211,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 76.61,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "b8bae34c5a9f32e3158a0c301087e1d895fb4811",
+          "message": "Output `include` and `extend` in a module (#550)\n\n`include` and `extend` were printed for classes, but not for modules:\n\n    module Helpers\n      def shout(s) = s.upcase\n    end\n    module App\n      extend Helpers\n    end\n\nThe output for `App` was empty, so RBS did not know `App.shout`. Print them\nfor modules in the same way as for classes.\n\nThis alone would make the output invalid when `Object` includes a module\nthat includes another module:\n\n    module UI\n    end\n    module DSL : BasicObject\n      include UI\n    end\n    class Object < BasicObject\n      include DSL\n    end\n\nRBS assumes `Object` as the self type of `UI` because it is omitted. This is\ncircular: `Object` includes `DSL`, `DSL` includes `UI`, and `UI` needs\n`Object`. Print `BasicObject` as the self type of `UI` too, in the same way as\nfor `DSL`, which `Object` includes directly.",
+          "timestamp": "2026-12-30T23:22:29+09:00",
+          "tree_id": "fba50f159e4a98a21a625e81c80caeec659a0dd3",
+          "url": "https://github.com/ruby/typeprof/commit/b8bae34c5a9f32e3158a0c301087e1d895fb4811"
+        },
+        "date": 1798640672911,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 3.65,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 2.98,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 21.16,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 51.19,
             "unit": "s"
           }
         ]
