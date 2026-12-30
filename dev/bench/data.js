@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798631656293,
+  "lastUpdate": 1798631656447,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -6009,6 +6009,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/858611d89bb9965a7ee51df0ffc48e440dad632b"
         },
         "date": 1798630957596,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "d9661b38e6051ba01947438df0b95bd323aeafe1",
+          "message": "Update singleton methods when `module_function` is edited (#545)\n\nAfter removing `module_function` from the following code, `Foo.bar` was\nstill defined. After adding it back, `Foo.bar` was still undefined.\n\n    module Foo\n      module_function\n\n      def bar = 42\n    end\n\nAn unchanged `def` reuses its previous result after an edit. Whether\n`module_function` precedes the `def` was only known during install, so\nthe AST diff could not see that it had changed.\n\nRecord it in DefNode when the AST is created, so that the diff compares\nit.",
+          "timestamp": "2026-12-30T20:52:10+09:00",
+          "tree_id": "d520b54b6cdf3bf5a2e7da971af60e15c9de03bb",
+          "url": "https://github.com/ruby/typeprof/commit/d9661b38e6051ba01947438df0b95bd323aeafe1"
+        },
+        "date": 1798631656423,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
