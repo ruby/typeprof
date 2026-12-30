@@ -55,8 +55,8 @@ jobs:
           tmp/benchmark/bundle
           ~/.cache/rbs
         key: benchmark-${{ steps.ruby.outputs.ruby-prefix }}-${{ hashFiles('tool/benchmark.rb', 'tool/benchmark/project.rb') }}
-      if: ${{ matrix.ruby == needs.ruby-versions.outputs.latest && github.event_name == 'pull_request' }}
+      if: ${{ matrix.ruby == '4.0' && github.event_name == 'pull_request' }}
     - name: Run TypeProf against real-world projects
       run: |
         bundle exec ruby tool/benchmark.rb
-      if: ${{ matrix.ruby == needs.ruby-versions.outputs.latest && github.event_name == 'pull_request' }}
+      if: ${{ matrix.ruby == '4.0' && github.event_name == 'pull_request' }}
