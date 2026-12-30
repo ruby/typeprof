@@ -770,6 +770,9 @@ module TypeProf::Core
       ret_boxes.each do |box|
         @changes.add_edge(genv, box.ret, @ret)
       end
+      # Reused across runs; fresh vertices would change the Var types and re-run this box forever
+      @type_param_vtxs = {}
+
       me = genv.resolve_method(@cpath, @singleton, @mid)
       me.add_def(self)
       me.add_run_all_method_call_boxes(genv) if me.decls.empty?
@@ -813,7 +816,7 @@ module TypeProf::Core
         end
       end
       method_type.type_params.each do |name, _default_ty|
-        param_map0[name] = Source.new()
+        param_map0[name] = @type_param_vtxs[name] ||= Source.new()
       end
 
       positional_args = []
