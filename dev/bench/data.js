@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798609217098,
+  "lastUpdate": 1798611668633,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -2463,6 +2463,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 70.48,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "79757ebe77aa86dcbd5e83f6add06d400ceef0f9",
+          "message": "Fix infinite loop on a generic method with a wrong return type (#533)\n\nThe analysis never finished if a method declared as `[T] (T) -> Integer`\nreturned its argument.\n\nEach run of the method's box created a new vertex for `T`, and thus a new\ntype for the argument. The return value then changed as well, which re-ran\nthe box. Create the vertex only once for each type parameter.",
+          "timestamp": "2026-12-30T15:18:31+09:00",
+          "tree_id": "4345ccd45c97f287d8a68cdb2f0e711a5944a245",
+          "url": "https://github.com/ruby/typeprof/commit/79757ebe77aa86dcbd5e83f6add06d400ceef0f9"
+        },
+        "date": 1798611668237,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 5,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 4.01,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 28.71,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 73.96,
             "unit": "s"
           }
         ]
