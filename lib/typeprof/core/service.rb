@@ -506,7 +506,11 @@ module TypeProf::Core
               while superclass && superclass.cpath.last == AST::StructNewNode::BASE_CNAME
                 superclass = superclass.superclass
               end
-              if superclass == nil
+              if node.is_a?(AST::SingletonClassNode) &&
+                 (mod.module_defs.to_a.any?(AST::ModuleNode) || mod.module_decls.to_a.any?(AST::SigModuleNode))
+                # `mod.module?` is also true for a class whose superclass is unknown
+                s = "module #{ format_declared_const_path(node.static_cpath, stack) }"
+              elsif superclass == nil
                 s << " # failed to identify its superclass"
               elsif superclass.cpath != []
                 s << " < #{ format_superclass_path(node, superclass) }"
