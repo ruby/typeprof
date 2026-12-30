@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798624063999,
+  "lastUpdate": 1798625284783,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -2815,6 +2815,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 50.02,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "a4609a7ea15d3be94ebca5b2db342da0dd06ac1b",
+          "message": "Output type parameters of a reopened generic class (#541)\n\nWhen Ruby code reopened a class that has type parameters in RBS, the class\nwas printed without them:\n\n    class Array\n      def second: -> untyped\n    end\n\nRBS requires every declaration of a class to have the same type parameters.\nThe core RBS declares `class Array[unchecked out E]`, so `rbs validate`\nfailed with GenericParameterMismatchError.\n\nPrint the type parameters as written in the RBS declaration.",
+          "timestamp": "2026-12-30T19:05:30+09:00",
+          "tree_id": "3d34142f2fb34a895259805ac074cae45e2eb068",
+          "url": "https://github.com/ruby/typeprof/commit/a4609a7ea15d3be94ebca5b2db342da0dd06ac1b"
+        },
+        "date": 1798625284301,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 4.79,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 3.86,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 28.69,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 71.48,
             "unit": "s"
           }
         ]
