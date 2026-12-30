@@ -149,6 +149,7 @@ module TypeProf::Core
 
     class CallBaseNode < Node
       DEFINE_METHOD_MIDS = [:define_method, :define_singleton_method].freeze
+      VISIBILITY_MIDS = [:private, :public, :protected].freeze
 
       def initialize(raw_node, recv, mid, mid_code_range_loc, raw_args, last_arg, raw_block, lenv, forwarding_arguments: false, attribute_write: false)
         super(raw_node, lenv)
@@ -184,7 +185,9 @@ module TypeProf::Core
               @splat_flags << false
             end
           end
-          @positional_args = args.map {|arg| arg ? AST.create_node(arg, lenv) : nil }
+          # Handle `private attr_reader :foo` in the same way as `attr_reader :foo`
+          allow_meta = !recv && VISIBILITY_MIDS.include?(mid)
+          @positional_args = args.map {|arg| arg ? AST.create_node(arg, lenv, true, allow_meta) : nil }
 
           kw = @positional_args.last
           if kw.is_a?(TypeProf::Core::AST::HashNode) && kw.keywords

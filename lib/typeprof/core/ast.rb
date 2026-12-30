@@ -303,9 +303,13 @@ module TypeProf::Core
               return AttrReaderMetaNode.new(raw_node, lenv)
             end
           when :attr_writer
-            return AttrWriterMetaNode.new(raw_node, lenv)
+            if raw_node.arguments
+              return AttrWriterMetaNode.new(raw_node, lenv)
+            end
           when :attr_accessor
-            return AttrAccessorMetaNode.new(raw_node, lenv)
+            if raw_node.arguments
+              return AttrAccessorMetaNode.new(raw_node, lenv)
+            end
           when :module_function
             if raw_node.arguments.nil?
               return ModuleFunctionMetaNode.new(raw_node, lenv)
