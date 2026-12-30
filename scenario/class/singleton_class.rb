@@ -9,6 +9,44 @@ class Time
 end
 
 ## update
+module M; end
+
+class << M
+  def foo = :ok
+end
+
+## assert
+module M
+end
+module M
+  def self.foo: -> :ok
+end
+
+## update
+class << Comparable
+  def foo = :ok
+end
+
+## assert
+module Comparable
+  def self.foo: -> :ok
+end
+
+## update
+class Foo < Unknown; end
+
+class << Foo
+  def foo = :ok
+end
+
+## assert
+class Foo # failed to identify its superclass
+end
+class Foo # failed to identify its superclass
+  def self.foo: -> :ok
+end
+
+## update
 class Foo
   class << self
     def foo = :ok
