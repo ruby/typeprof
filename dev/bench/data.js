@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798624063828,
+  "lastUpdate": 1798624063999,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -5569,6 +5569,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/212f24c0fc2d2ecd44e2156723be11edcadf1664"
         },
         "date": 1798623287788,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "58b10160b99fa6e20b6ee58702bcb7d008061b92",
+          "message": "Fix infinite loop on a recursive call in a `send` block (#540)\n\nThe analysis of the following code never finished.\n\n    def foo(x)\n      x.__send__(:each) {|y| foo(y) }\n    end\n    foo([1])\n\nThe box for `__send__` creates another box for the `each` call. It was\ndestroyed and created again each time the `__send__` box ran.\n\nBecause the block passes `y` to `foo`, destroying the `each` box removed\nthe type of `y` from `x`, and the new box added it again. `x` is the\nreceiver of `__send__`, so each change re-ran the `__send__` box.\n\nReuse the `each` box while the receiver type, the method name and the\narguments are the same.",
+          "timestamp": "2026-12-30T18:45:45+09:00",
+          "tree_id": "937a325afc953d8bb871fc365f32ec1c49f5f8b3",
+          "url": "https://github.com/ruby/typeprof/commit/58b10160b99fa6e20b6ee58702bcb7d008061b92"
+        },
+        "date": 1798624063982,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
