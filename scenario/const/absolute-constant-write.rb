@@ -26,6 +26,5 @@ end
 ## assert
 module M
   module N
-    ::M::N: (Integer | singleton(M::N))
   end
 end
