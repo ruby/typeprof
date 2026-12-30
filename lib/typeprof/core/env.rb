@@ -396,6 +396,12 @@ module TypeProf::Core
       TypeProf::CodeRange.from_node(node, @file_context)
     end
 
+    # `module_function :foo` defines a singleton method in addition to the instance method.
+    # `module_function` without arguments is not checked, because it does not affect `attr_*`.
+    def singletons_for(singleton, mid)
+      !singleton && @module_function_mids.include?(mid) ? [false, true] : [singleton]
+    end
+
     def new_var(name, node)
       @locals[name] = Vertex.new(node)
     end

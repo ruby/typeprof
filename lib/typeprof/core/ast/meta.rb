@@ -126,9 +126,11 @@ module TypeProf::Core
       def install0(genv)
         @args.each do |arg|
           ivar_name = :"@#{ arg }"
-          ivar_box = @changes.add_ivar_read_box(genv, @lenv.cref.cpath, @singleton, ivar_name)
-          ret_box = @changes.add_escape_box(genv, ivar_box.ret)
-          @changes.add_method_def_box(genv, @lenv.cref.cpath, @singleton, arg, FormalArguments::Empty, [ret_box])
+          @lenv.singletons_for(@singleton, arg).each do |singleton|
+            ivar_box = @changes.add_ivar_read_box(genv, @lenv.cref.cpath, singleton, ivar_name)
+            ret_box = @changes.add_escape_box(genv, ivar_box.ret)
+            @changes.add_method_def_box(genv, @lenv.cref.cpath, singleton, arg, FormalArguments::Empty, [ret_box])
+          end
         end
         Source.new
       end
@@ -148,6 +150,10 @@ module TypeProf::Core
 
       def attrs = { singleton:, args: }
 
+      def writers
+        @args.flat_map {|arg| @lenv.singletons_for(@singleton, :"#{ arg }=").map {|singleton| [singleton, arg] } }
+      end
+
       # Interface expected by MethodDefBox
       def req_keywords = []
       def opt_keywords = []
@@ -161,16 +167,16 @@ module TypeProf::Core
       end
 
       def define0(genv)
-        @args.map do |arg|
-          mod = genv.resolve_ivar(lenv.cref.cpath, @singleton, :"@#{ arg }")
+        writers.map do |singleton, arg|
+          mod = genv.resolve_ivar(lenv.cref.cpath, singleton, :"@#{ arg }")
           mod.add_def(self)
           mod
         end
       end
 
       def define_copy(genv)
-        @args.map do |arg|
-          mod = genv.resolve_ivar(lenv.cref.cpath, @singleton, :"@#{ arg }")
+        writers.map do |singleton, arg|
+          mod = genv.resolve_ivar(lenv.cref.cpath, singleton, :"@#{ arg }")
           mod.add_def(self)
           mod.remove_def(@prev_node)
           mod
@@ -179,19 +185,19 @@ module TypeProf::Core
       end
 
       def undefine0(genv)
-        @args.each do |arg|
-          mod = genv.resolve_ivar(lenv.cref.cpath, @singleton, :"@#{ arg }")
+        writers.each do |singleton, arg|
+          mod = genv.resolve_ivar(lenv.cref.cpath, singleton, :"@#{ arg }")
           mod.remove_def(self)
         end
       end
 
       def install0(genv)
-        @args.zip(@static_ret) do |arg, ive|
+        writers.zip(@static_ret) do |(singleton, arg), ive|
           vtx = Vertex.new(self)
           @changes.add_edge(genv, vtx, ive.vtx)
           ret_box = @changes.add_escape_box(genv, vtx)
           f_args = FormalArguments.new([vtx], [], nil, [], [], [], nil, nil)
-          @changes.add_method_def_box(genv, @lenv.cref.cpath, @singleton, :"#{ arg }=", f_args, [ret_box])
+          @changes.add_method_def_box(genv, @lenv.cref.cpath, singleton, :"#{ arg }=", f_args, [ret_box])
         end
         Source.new
       end
@@ -213,6 +219,10 @@ module TypeProf::Core
 
       def attrs = { singleton:, args: }
 
+      def writers
+        @args.flat_map {|arg| @lenv.singletons_for(@singleton, :"#{ arg }=").map {|singleton| [singleton, arg] } }
+      end
+
       # Interface expected by MethodDefBox
       def req_keywords = []
       def opt_keywords = []
@@ -226,16 +236,16 @@ module TypeProf::Core
       end
 
       def define0(genv)
-        @args.map do |arg|
-          mod = genv.resolve_ivar(lenv.cref.cpath, @singleton, :"@#{ arg }")
+        writers.map do |singleton, arg|
+          mod = genv.resolve_ivar(lenv.cref.cpath, singleton, :"@#{ arg }")
           mod.add_def(self)
           mod
         end
       end
 
       def define_copy(genv)
-        @args.map do |arg|
-          mod = genv.resolve_ivar(lenv.cref.cpath, @singleton, :"@#{ arg }")
+        writers.map do |singleton, arg|
+          mod = genv.resolve_ivar(lenv.cref.cpath, singleton, :"@#{ arg }")
           mod.add_def(self)
           mod.remove_def(@prev_node)
           mod
@@ -244,22 +254,29 @@ module TypeProf::Core
       end
 
       def undefine0(genv)
-        @args.each do |arg|
-          mod = genv.resolve_ivar(lenv.cref.cpath, @singleton, :"@#{ arg }")
+        writers.each do |singleton, arg|
+          mod = genv.resolve_ivar(lenv.cref.cpath, singleton, :"@#{ arg }")
           mod.remove_def(self)
         end
       end
 
       def install0(genv)
-        @args.zip(@static_ret) do |arg, ive|
-          ivar_box = @changes.add_ivar_read_box(genv, @lenv.cref.cpath, @singleton, :"@#{ arg }")
-          ret_box = @changes.add_escape_box(genv, ivar_box.ret)
-          @changes.add_method_def_box(genv, @lenv.cref.cpath, @singleton, arg, FormalArguments::Empty, [ret_box])
+        @args.each do |arg|
+          ivar_name = :"@#{ arg }"
+          @lenv.singletons_for(@singleton, arg).each do |singleton|
+            ivar_box = @changes.add_ivar_read_box(genv, @lenv.cref.cpath, singleton, ivar_name)
+            ret_box = @changes.add_escape_box(genv, ivar_box.ret)
+            @changes.add_method_def_box(genv, @lenv.cref.cpath, singleton, arg, FormalArguments::Empty, [ret_box])
+          end
 
-          vtx = Vertex.new(self)
-          @changes.add_edge(genv, vtx, ive.vtx)
-          f_args = FormalArguments.new([vtx], [], nil, [], [], [], nil, nil)
-          @changes.add_method_def_box(genv, @lenv.cref.cpath, @singleton, :"#{ arg }=", f_args, [ret_box])
+          @lenv.singletons_for(@singleton, :"#{ arg }=").each do |singleton|
+            ivar_box = @changes.add_ivar_read_box(genv, @lenv.cref.cpath, singleton, ivar_name)
+            ret_box = @changes.add_escape_box(genv, ivar_box.ret)
+            vtx = Vertex.new(self)
+            @changes.add_edge(genv, vtx, genv.resolve_ivar(@lenv.cref.cpath, singleton, ivar_name).vtx)
+            f_args = FormalArguments.new([vtx], [], nil, [], [], [], nil, nil)
+            @changes.add_method_def_box(genv, @lenv.cref.cpath, singleton, :"#{ arg }=", f_args, [ret_box])
+          end
         end
         Source.new
       end
