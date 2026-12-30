@@ -10,6 +10,14 @@ end
 (4,0)-(5,3): TypeProf cannot analyze a non-static class
 
 ## update
+x = Object
+class x::Foo < StandardError
+end
+
+## diagnostics
+(2,0)-(3,3): TypeProf cannot analyze a non-static class
+
+## update
 Class.new do
   class << self
     def foo = :ok
