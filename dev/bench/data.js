@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798636815736,
+  "lastUpdate": 1798636815959,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -6273,6 +6273,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/d4db92ea03ca6349810f6f1441c0e69545ea5cd0"
         },
         "date": 1798634339712,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "7a1ea3f68e4795f09a05098b70972f8cc532b234",
+          "message": "Output type arguments of superclasses and mixins (#548)\n\nThe output was not valid RBS when a class inherited from a generic class,\nor included or extended a generic module:\n\n    class Headers < Hash\n    end\n    class CookieJar\n      include Enumerable\n    end\n\n`Hash` has two type parameters in the core RBS, so a subclass must pass two\ntype arguments. TypeProf printed only the name, and `rbs validate` failed\nwith InvalidTypeApplicationError. Print `untyped` for each type parameter,\nsuch as `Hash[untyped, untyped]`.\n\nHowever, the class itself may already be declared in RBS with other type\narguments:\n\n    class Profiles < Hash[Symbol, Array[String]]\n    end\n\nRBS does not allow declarations of a class to have different superclasses,\nso `Hash[untyped, untyped]` would be a SuperclassMismatchError here. Print\nthe type arguments written in RBS instead.\n\nSigClassNode keeps the original RBS types for this, because `show` of its\n`superclass_args` prints `Array[String]` as `Array[...]`.",
+          "timestamp": "2026-12-30T22:17:28+09:00",
+          "tree_id": "48e86d93de8b4c346294b091d98da22b76332a36",
+          "url": "https://github.com/ruby/typeprof/commit/7a1ea3f68e4795f09a05098b70972f8cc532b234"
+        },
+        "date": 1798636815926,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
