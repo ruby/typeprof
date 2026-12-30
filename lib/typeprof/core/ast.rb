@@ -293,6 +293,8 @@ module TypeProf::Core
         if allow_meta && !raw_node.receiver && !lenv.cref.mid && [:class, :metaclass].include?(lenv.cref.scope_level)
           case raw_node.name
           when :include
+            # `include` in `class << self` is equivalent to `extend` in the class
+            return ExtendMetaNode.new(raw_node, lenv) if lenv.cref.scope_level == :metaclass
             return IncludeMetaNode.new(raw_node, lenv)
           when :extend
             return ExtendMetaNode.new(raw_node, lenv)
