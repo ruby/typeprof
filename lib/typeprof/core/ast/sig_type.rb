@@ -823,7 +823,7 @@ module TypeProf::Core
         end
 
         # Create base Hash type for Record
-        key_vtx = Source.new(genv.symbol_type)
+        key_vtx = genv.record_key
         # Create union of all field values for the Hash value type
         val_vtx = changes.new_covariant_vertex(genv, [self, :union])
         field_vertices.each_value do |field_vtx|
@@ -841,7 +841,7 @@ module TypeProf::Core
         end
 
         # Create base Hash type for Record
-        key_vtx = Source.new(genv.symbol_type)
+        key_vtx = genv.record_key
         # Create union of all field values for the Hash value type
         val_vtx = changes.new_contravariant_vertex(genv, [self, :union])
         field_vertices.each_value do |field_vtx|
