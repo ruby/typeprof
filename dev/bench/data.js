@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798638725064,
+  "lastUpdate": 1798638725292,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -6361,6 +6361,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/7a1ea3f68e4795f09a05098b70972f8cc532b234"
         },
         "date": 1798636815926,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f55cef6bfe6a8581d25725770f592bea5bc257a4",
+          "message": "Define singleton methods for `module_function :foo` (#549)\n\n`Temperature.to_celsius` and `Temperature.to_fahrenheit` in the following\ncode were reported as undefined methods, because `module_function` was\nignored when it had arguments.\n\n    module Temperature\n      def to_celsius(fahrenheit) = (fahrenheit - 32) / 1.8\n      def to_fahrenheit(celsius) = celsius * 1.8 + 32\n\n      module_function :to_celsius, :to_fahrenheit\n    end\n\n    Temperature.to_celsius(212.0)\n    Temperature.to_fahrenheit(100.0)\n\nRecord the names given to `module_function`, and define a singleton method\ntoo for a `def` with one of those names. `module_function def foo` is\nhandled in the same way.\n\nA `def` cannot know this when its node is created, because\n`module_function :foo` comes later. So DefNode looks up the names after the\nwhole AST is created: in the AST diff and during install.",
+          "timestamp": "2026-12-30T22:49:23+09:00",
+          "tree_id": "7981861da88ebcf17c577ac7b3448c5f11fcdc25",
+          "url": "https://github.com/ruby/typeprof/commit/f55cef6bfe6a8581d25725770f592bea5bc257a4"
+        },
+        "date": 1798638725259,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
