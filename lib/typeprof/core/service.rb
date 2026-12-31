@@ -565,15 +565,21 @@ module TypeProf::Core
                 # A user-written method overrides the generated one
                 next if node.is_a?(AST::StructNewNode) &&
                         !@genv.resolve_method(node.static_cpath, mdef.singleton, mdef.mid).defs.empty?
-                out << "  " * stack.size + "def #{ mdef.singleton ? "self." : "" }#{ format_method_name(mdef.mid) }: " + mdef.show(@options[:output_parameter_names])
+                mdefs = sorted_method_defs(mdef.cpath, mdef.singleton, mdef.mid)
+                next unless mdefs.first == mdef
+                out << "  " * stack.size + "def #{ mdef.singleton ? "self." : "" }#{ format_method_name(mdef.mid) }: " + show_method_defs(mdefs)
               end
               if node.is_a?(AST::StructNewNode) && node.kind == :struct &&
                  @genv.resolve_method(node.static_cpath, true, :[]).defs.empty?
-                # Struct.[] takes the same arguments as the initialize it reaches
-                init_mdef = @genv.resolve_method(node.static_cpath, false, :initialize).defs.to_a.first ||
-                            @genv.resolve_method(node.struct_base_cpath, false, :initialize).defs.to_a.first
-                ret = Type::Instance.new(@genv, mod, []).show
-                out << "  " * stack.size + "def self.[]: " + init_mdef.show(@options[:output_parameter_names], ret:)
+                # `Data.define` may be assigned to the same constant
+                generated_mdefs = sorted_method_defs(node.struct_base_cpath, false, :initialize).select {|mdef| mdef.node.kind == :struct }
+                if generated_mdefs.first.node == node
+                  # Struct.[] takes the same arguments as the initialize it reaches
+                  init_mdefs = sorted_method_defs(node.static_cpath, false, :initialize)
+                  init_mdefs = generated_mdefs if init_mdefs.empty?
+                  ret = Type::Instance.new(@genv, mod, []).show
+                  out << "  " * stack.size + "def self.[]: " + show_method_defs(init_mdefs, ret:)
+                end
               end
             else
               stack.pop
@@ -649,8 +655,8 @@ module TypeProf::Core
     end
 
     # RBS does not allow a class to have two `def`s for the same method
-    def show_method_defs(mdefs)
-      return mdefs.first.show(@options[:output_parameter_names]) if mdefs.size == 1
+    def show_method_defs(mdefs, ret: nil)
+      return mdefs.first.show(@options[:output_parameter_names], ret:) if mdefs.size == 1
 
       mdefs.group_by {|mdef| mdef.show(false, ret: "") }.each_value.map do |same_args_mdefs|
         mdef = same_args_mdefs.first
@@ -658,7 +664,7 @@ module TypeProf::Core
           # Not overloads, because a type checker may ignore the second one
           union_ret = BasicVertex.new(same_args_mdefs.map {|d| d.ret.types }.inject(:merge)).show
         end
-        mdef.show(@options[:output_parameter_names], ret: union_ret)
+        mdef.show(@options[:output_parameter_names], ret: ret || union_ret)
       end.join(" | ")
     end
 
