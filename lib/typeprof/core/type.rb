@@ -6,6 +6,8 @@ module TypeProf::Core
       genv.type_table[[self] + args] ||= super(genv, *args)
     end
 
+    def shown_vertices = []
+
     def self.strip_parens(s)
       #s =~ /\A\((.*)\)\z/ ? $1 : s
       s.start_with?("(") && s.end_with?(")") ? s[1..-2] || raise : s
@@ -106,6 +108,8 @@ module TypeProf::Core
         self
       end
 
+      def shown_vertices = @args
+
       def show
         case @mod.cpath
         when [:NilClass] then "nil"
@@ -169,6 +173,8 @@ module TypeProf::Core
         @base_type
       end
 
+      def shown_vertices = @elems && !extended? ? @elems : @base_type.args
+
       def show
         if @elems && !extended?
           "[#{ @elems.map {|e| Type.strip_parens(e.show) }.join(", ") }]"
@@ -205,6 +211,8 @@ module TypeProf::Core
       def base_type(genv)
         @base_type
       end
+
+      def shown_vertices = @base_type.args
 
       def show
         @base_type.show
@@ -320,6 +328,8 @@ module TypeProf::Core
       def base_type(genv)
         @base_type
       end
+
+      def shown_vertices = @fields.values
 
       def show
         field_strs = @fields.map do |key, val_vtx|

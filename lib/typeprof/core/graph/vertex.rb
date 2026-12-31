@@ -22,46 +22,54 @@ module TypeProf::Core
     end
 
     def show
-      Fiber[:show_rec] ||= Set.empty
-      if Fiber[:show_rec].include?(self)
-        "untyped"
-      else
-        begin
-          Fiber[:show_rec] << self
-          types = []
-          bot = @types.keys.any? {|ty| ty.is_a?(Type::Bot) }
-          optional = true_exist = false_exist = false
-          each_type do |ty|
-            if ty.is_a?(Type::Instance)
-              case ty.mod.cpath
-              when [:NilClass] then optional = true
-              when [:TrueClass] then true_exist = true
-              when [:FalseClass] then false_exist = true
-              end
-            end
-          end
-          bool = true_exist && false_exist
-          types << "bool" if bool
-          each_type do |ty, _source|
-            if ty.is_a?(Type::Instance)
-              next if ty.mod.cpath == [:NilClass]
-              next if bool && (ty.mod.cpath == [:TrueClass] || ty.mod.cpath == [:FalseClass])
-            end
-            next if ty.is_a?(Type::Bot)
-            types << ty.show
-          end
-          types = types.uniq.sort
-          case types.size
-          when 0
-            optional ? "nil" : bot ? "bot" : "untyped"
-          when 1
-            types.first + (optional ? "?" : "")
-          else
-            "(#{ types.join(" | ") })" + (optional ? "?" : "")
-          end
-        ensure
-          Fiber[:show_rec].delete(self) || raise
+      return Fiber[:shown].fetch(self) if Fiber[:shown]
+
+      begin
+        shown = Fiber[:shown] = {}
+        each_child = ->(vtx, &blk) { vtx.each_type {|ty| ty.shown_vertices.each(&blk) } }
+        # Nested vertices come first
+        TSort.each_strongly_connected_component_from(self, each_child) do |vtxs|
+          # Cut off recursion in the same way wherever `show` starts, to reuse the results
+          vtxs.each {|vtx| shown[vtx] = "untyped" }
+          shown.update(vtxs.to_h {|vtx| [vtx, vtx.show0] })
         end
+        shown[self]
+      ensure
+        Fiber[:shown] = nil
+      end
+    end
+
+    def show0
+      types = []
+      bot = @types.keys.any? {|ty| ty.is_a?(Type::Bot) }
+      optional = true_exist = false_exist = false
+      each_type do |ty|
+        if ty.is_a?(Type::Instance)
+          case ty.mod.cpath
+          when [:NilClass] then optional = true
+          when [:TrueClass] then true_exist = true
+          when [:FalseClass] then false_exist = true
+          end
+        end
+      end
+      bool = true_exist && false_exist
+      types << "bool" if bool
+      each_type do |ty, _source|
+        if ty.is_a?(Type::Instance)
+          next if ty.mod.cpath == [:NilClass]
+          next if bool && (ty.mod.cpath == [:TrueClass] || ty.mod.cpath == [:FalseClass])
+        end
+        next if ty.is_a?(Type::Bot)
+        types << ty.show
+      end
+      types = types.uniq.sort
+      case types.size
+      when 0
+        optional ? "nil" : bot ? "bot" : "untyped"
+      when 1
+        types.first + (optional ? "?" : "")
+      else
+        "(#{ types.join(" | ") })" + (optional ? "?" : "")
       end
     end
 
@@ -101,18 +109,8 @@ module TypeProf::Core
       nvtx.on_type_removed(genv, self, @types.keys)
     end
 
-    def show
-      Fiber[:show_rec] ||= Set.empty
-      if Fiber[:show_rec].include?(self)
-        "...(recursive)..."
-      else
-        begin
-          Fiber[:show_rec] << self
-          @types.empty? ? "untyped" : @types.keys.map {|ty| ty.show }.sort.join(" | ")
-        ensure
-          Fiber[:show_rec].delete(self) || raise
-        end
-      end
+    def show0
+      @types.empty? ? "untyped" : @types.keys.map {|ty| ty.show }.sort.join(" | ")
     end
 
     def to_s
