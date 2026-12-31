@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798682416411,
+  "lastUpdate": 1798682416599,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -6713,6 +6713,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/1f572c39aefd837924524e1d4322422175ca3f14"
         },
         "date": 1798680203911,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "84392561a62f01e05a863abcb10af76436c9f913",
+          "message": "Output methods defined by `alias` (#553)\n\nA method defined by `alias` was missing in the output:\n\n    class C\n      def hello = \"hi\"\n      alias greet hello\n    end\n\nPrint `alias greet hello`, the same form as in RBS.\n\nThe following aliases are still not printed, because RBS does not allow them:\n\n* An alias of a method that is not in the output, such as one defined by\n  `define_method`.\n* An alias with the same name as another method or alias.\n* An alias of an `Object` method in a module that is included in `Object`.\n  Such a module is printed with `: BasicObject`, so RBS cannot find the\n  original method.\n\nThe cases where a method is lost are added to scenario/known-issues.",
+          "timestamp": "2026-12-31T10:57:57+09:00",
+          "tree_id": "c7bc5d55ba92003e5bc7ca9961199ead1aaa2a64",
+          "url": "https://github.com/ruby/typeprof/commit/84392561a62f01e05a863abcb10af76436c9f913"
+        },
+        "date": 1798682416575,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
