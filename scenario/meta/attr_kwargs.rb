@@ -16,6 +16,7 @@ class Foo
   def b: -> untyped
   def b=: (untyped) -> untyped
   def c=: ({ k: Integer }) -> { k: Integer }
+  alias set_c c=
 end
 
 ## diagnostics

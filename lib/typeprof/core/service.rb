@@ -601,6 +601,22 @@ module TypeProf::Core
               end
             end
           end
+        when AST::AliasNode
+          if event == :enter
+            node.boxes(:mdecl) do |box|
+              next unless valid_alias?(box)
+              if stack.empty?
+                out << "class Object"
+                stack << :toplevel
+              end
+              if @options[:output_source_locations]
+                pos = node.code_range.first
+                out << "  " * stack.size + "# #{ path }:#{ pos.lineno }:#{ pos.column + 1 }"
+              end
+              prefix = box.singleton ? "self." : ""
+              out << "  " * stack.size + "alias #{ prefix }#{ format_method_name(box.new_mid) } #{ prefix }#{ format_method_name(box.old_mid) }"
+            end
+          end
         else
           if event == :enter
             node.boxes(:mdef) do |mdef|
@@ -622,6 +638,35 @@ module TypeProf::Core
         stack.pop
       end
       out.join("\n") + "\n"
+    end
+
+    # RBS rejects an alias of an unknown method and an alias that duplicates another definition
+    def valid_alias?(box)
+      mod = @genv.resolve_cpath(box.cpath)
+      me = mod.get_method(box.singleton, box.new_mid)
+      !me.exist? && me.aliases.size == 1 && method_declared?(mod, box.singleton, box.old_mid)
+    end
+
+    def method_declared?(mod, singleton, mid, visited = Set.empty)
+      me = mod.get_method(singleton, mid)
+      return false if visited.include?(me)
+      visited << me
+
+      return true if me.exist?
+      unless me.aliases.empty?
+        return me.aliases.size == 1 && method_declared?(mod, singleton, me.aliases.values.first, visited)
+      end
+
+      mixins = singleton ? mod.extended_modules : mod.included_modules
+      return true if mixins.each_value.any? {|mixin| method_declared?(mixin, false, mid, visited) }
+
+      if mod.module? && !singleton
+        # In RBS, a module can use the methods of its self type, not those of Module
+        super_mod = included_in_object?(mod) ? @genv.mod_object.superclass : @genv.mod_object
+      else
+        singleton, super_mod = @genv.get_superclass(singleton, mod)
+      end
+      super_mod ? method_declared?(super_mod, singleton, mid, visited) : false
     end
 
     def get_method_sig(cpath, singleton, mid)

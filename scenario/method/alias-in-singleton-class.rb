@@ -11,6 +11,7 @@ def test = User.lookup
 ## assert
 class User
   def self.find: -> User
+  alias self.lookup self.find
 end
 class Object
   def test: -> User

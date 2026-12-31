@@ -20,6 +20,7 @@ class C
   def foo: -> Integer
 end
 class D < C
+  alias bar foo
 end
 class E < D
   def bar: -> Integer

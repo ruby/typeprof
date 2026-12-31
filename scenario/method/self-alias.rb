@@ -26,6 +26,7 @@ end
 ## assert
 class C
   def foo: -> Integer
+  alias bar foo
 end
 
 ## update
@@ -41,6 +42,7 @@ end
 ## assert
 class C
   def bar: -> Integer
+  alias foo bar
 end
 
 ## update
