@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798682416599,
+  "lastUpdate": 1798682777839,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -3387,6 +3387,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 60.13,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "8534edd145c24aebb2118e527e75ac17676a3aca",
+          "message": "Support attribute methods in `module_function :foo` (#554)\n\nTypeProf reported `Renderer.debug = true` and `Renderer.debug` in the\nfollowing code as undefined methods, because only `def` looked up the\nnames given to `module_function`.\n\n    module Renderer\n      attr_accessor :debug\n      module_function :debug, :debug=\n    end\n\n    Renderer.debug = true\n    Renderer.debug\n\nLook them up in `attr_reader`, `attr_writer` and `attr_accessor` too, and\ndefine a singleton method for each name. The reader and the writer are\nchecked separately, because `module_function :debug` does not make\n`debug=` a singleton method.\n\nThe singleton methods use the instance variable of the module itself,\nlike `attr_accessor` in `class << self`.",
+          "timestamp": "2026-12-31T11:04:26+09:00",
+          "tree_id": "e7cd0f3b41cc1acb002ded32ffe988843856121d",
+          "url": "https://github.com/ruby/typeprof/commit/8534edd145c24aebb2118e527e75ac17676a3aca"
+        },
+        "date": 1798682776904,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 2.93,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 2.24,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 18.48,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 44.81,
             "unit": "s"
           }
         ]
