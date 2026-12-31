@@ -491,9 +491,13 @@ module TypeProf::Core
         changes.add_depended_static_read(@static_ret.last)
         tae = @static_ret.last.type_alias_entity
         if tae && tae.exist?
-          # TODO: check for recursive expansion
+          # The type of an array nested in a loop contains itself, so assume a match
+          check_stack = subst[:__typecheck_stack__] || []
+          return true if check_stack.include?([self, vtx])
+
           decl = tae.decls.each {|decl| break decl }
           subst0 = subst.dup
+          subst0[:__typecheck_stack__] = check_stack + [[self, vtx]]
           decl.params.zip(@args) do |param, arg|
             if arg.is_a?(SigTyVarNode) && subst[arg.var]
               # Share the vertex so that the types inferred in the alias body flow
