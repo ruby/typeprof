@@ -509,7 +509,6 @@ module TypeProf::Core
     def dump_declarations(path)
       stack = []
       out = []
-      seen_consts = Set.empty
       @rb_text_nodes[path]&.traverse do |event, node|
         case node
         when AST::ModuleNode
@@ -589,20 +588,23 @@ module TypeProf::Core
         when AST::ConstantWriteNode
           if node.static_cpath
             if event == :enter
-              unless seen_consts.include?(node.static_cpath)
-                seen_consts << node.static_cpath
-                # RBS cannot declare a constant with the same name as a class or module
-                next unless @genv.resolve_cpath(node.static_cpath).module_defs.empty?
-                cdef = @genv.resolve_const(node.static_cpath)
-                # Use the assigned value for a single write so a same-named class
-                # or module declared in RBS is not mixed in; union the types otherwise.
-                ret = cdef.defs.size > 1 ? cdef.vtx : node.ret
-                if stack == [:toplevel]
-                  out << "end"
-                  stack.pop
-                end
-                out << "  " * stack.size + "#{ format_declared_const_path(node.static_cpath, stack) }: #{ ret.show }"
+              # RBS cannot declare a constant with the same name as a class or module
+              next unless @genv.resolve_cpath(node.static_cpath).module_defs.empty?
+              cdef = @genv.resolve_const(node.static_cpath)
+              # Use the assigned value for a single write so a same-named class
+              # or module declared in RBS is not mixed in; union the types otherwise.
+              if cdef.defs.size > 1
+                # RBS does not allow a constant to be declared twice, even in different files
+                next unless cdef.defs.to_a.min_by {|cwrite| source_order(cwrite) } == node
+                ret = cdef.vtx
+              else
+                ret = node.ret
               end
+              if stack == [:toplevel]
+                out << "end"
+                stack.pop
+              end
+              out << "  " * stack.size + "#{ format_declared_const_path(node.static_cpath, stack) }: #{ ret.show }"
             end
           end
         when AST::AliasNode
@@ -646,12 +648,15 @@ module TypeProf::Core
       out.join("\n") + "\n"
     end
 
-    # Sorted because the order of `defs` changes when a file is edited
     def sorted_method_defs(cpath, singleton, mid)
       mdefs = @genv.resolve_method(cpath, singleton, mid).defs.to_a
       return mdefs if mdefs.size <= 1
-      paths = @rb_text_nodes.keys
-      mdefs.sort_by {|mdef| [paths.index(mdef.node.lenv.path), mdef.node.code_range.first] }
+      mdefs.sort_by {|mdef| source_order(mdef.node) }
+    end
+
+    # The order of `defs` changes when a file is edited, so sort them by this
+    def source_order(node)
+      [@rb_text_nodes.keys.index(node.lenv.path), node.code_range.first]
     end
 
     # RBS does not allow a class to have two `def`s for the same method
