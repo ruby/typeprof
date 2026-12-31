@@ -21,7 +21,6 @@ end
 ## assert
 class Foo
   def self.foo: -> :ok
-  def self.foo: -> :ok
 end
 class Object
   def check: -> :ok
