@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798707611687,
+  "lastUpdate": 1798708663405,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -3651,6 +3651,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 61.58,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "fde68ddfac89107cc8009405d392e5abf78a9728",
+          "message": "Fix outdated types in diagnostic messages (#560)\n\nThe message for this code was `undefined method: []#lenght`, though `@items`\nis `Array[String]`:\n\n    class Cart\n      def initialize\n        @items = []\n      end\n\n      def add(name)\n        @items << name\n      end\n\n      def size\n        @items.lenght # typo\n      end\n    end\n\n    Cart.new.add(\"apple\")\n\nThe message was built when `@items.lenght` was analyzed, and the array was\nstill empty then. Adding an element does not analyze the call again, because\nthe receiver is still the same array.\n\nBuild the message when it is output, because all types are known by then.\nThis also saves time, because messages are output only with `--show-errors`.",
+          "timestamp": "2026-12-31T18:15:41+09:00",
+          "tree_id": "8963f59cdda10b6292c1e4f5422699d2b3d2767d",
+          "url": "https://github.com/ruby/typeprof/commit/fde68ddfac89107cc8009405d392e5abf78a9728"
+        },
+        "date": 1798708662682,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 3.3,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 2.53,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 21.68,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 51.57,
             "unit": "s"
           }
         ]
