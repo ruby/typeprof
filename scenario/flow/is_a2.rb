@@ -31,7 +31,7 @@ end
 class C
 end
 class D
-  def foo: (C) -> String
+  def foo: (::C) -> String
 end
 
 ## update: test1.rb

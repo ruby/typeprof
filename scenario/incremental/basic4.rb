@@ -24,7 +24,7 @@ end
 class C
   class C
   end
-  def foo: (untyped) -> singleton(C::C)
+  def foo: (untyped) -> singleton(::C::C)
 end
 
 ## update

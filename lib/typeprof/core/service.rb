@@ -458,21 +458,11 @@ module TypeProf::Core
     end
 
     def format_superclass_path(node, superclass)
-      sc_path = superclass.show_cpath
-
-      if node.is_a?(AST::ClassNode) && node.superclass_cpath
-        sc_node = node.superclass_cpath
-        if superclass_source_is_toplevel?(sc_node)
-          return "::#{ sc_path }"
-        end
-
-        if node.static_cpath && node.static_cpath.size > 1 &&
-           superclass.cpath == [node.static_cpath.last]
-          return "::#{ sc_path }"
-        end
+      if node.is_a?(AST::ClassNode) && superclass_source_is_toplevel?(node.superclass_cpath)
+        return "::#{ superclass.cpath.join("::") }"
       end
 
-      sc_path
+      superclass.show_cpath
     end
 
     def format_superclass_args(mod, superclass)
@@ -508,6 +498,8 @@ module TypeProf::Core
 
     def dump_declarations(path)
       stack = []
+      # `show_cpath` uses this to know where the name is output
+      scopes = Fiber[:show_scopes] = []
       out = []
       @rb_text_nodes[path]&.traverse do |event, node|
         case node
@@ -524,9 +516,11 @@ module TypeProf::Core
               s << " : BasicObject" if mod.self_types.empty? && included_in_object?(mod)
               out << "  " * stack.size + s
               stack.push(node)
+              scopes.push(mod)
               format_mixins(mod, path).each {|line| out << "  " * stack.size + line }
             else
               stack.pop
+              scopes.pop
               out << "  " * stack.size + "end"
             end
           end
@@ -558,6 +552,7 @@ module TypeProf::Core
               end
               out << "  " * stack.size + s
               stack.push(node)
+              scopes.push(mod)
               format_mixins(mod, path).each {|line| out << "  " * stack.size + line }
               # Output method definitions from meta nodes (StructNewNode etc.)
               node.boxes(:mdef) do |mdef|
@@ -582,6 +577,7 @@ module TypeProf::Core
               end
             else
               stack.pop
+              scopes.pop
               out << "  " * stack.size + "end"
             end
           end
@@ -646,6 +642,8 @@ module TypeProf::Core
         stack.pop
       end
       out.join("\n") + "\n"
+    ensure
+      Fiber[:show_scopes] = nil
     end
 
     def sorted_method_defs(cpath, singleton, mid)

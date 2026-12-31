@@ -12,7 +12,7 @@ module TypeProf::Core
     end
 
     def self.strip_array(s)
-      s.start_with?("Array[") && s.end_with?("]") ? s[6..-2] || raise : s
+      s[/\A(?:::)?Array\[(.*)\]\z/m, 1] || s
     end
 
     def self.show_record_field(key, val_str)
@@ -214,16 +214,17 @@ module TypeProf::Core
     class Proc < Type
       def initialize(genv, block)
         @block = block
+        @base_type = genv.proc_type
       end
 
       attr_reader :block
 
       def base_type(genv)
-        genv.proc_type
+        @base_type
       end
 
       def show
-        "Proc"
+        @base_type.show
       end
     end
 
@@ -231,16 +232,17 @@ module TypeProf::Core
       def initialize(genv, recv_ty, mid)
         @recv_ty = recv_ty
         @mid = mid
+        @base_type = genv.method_type
       end
 
       attr_reader :recv_ty, :mid
 
       def base_type(genv)
-        genv.method_type
+        @base_type
       end
 
       def show
-        "Method"
+        @base_type.show
       end
     end
 
