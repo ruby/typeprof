@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798697838301,
+  "lastUpdate": 1798702278347,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -3563,6 +3563,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 60.61,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "401eb2ac0f1bffd1aa9d7766ce40e240ac270eea",
+          "message": "Output `::` for names shadowed by an inner class or module (#558)\n\nIn the following output, `Array[String]` means `Types::Array`, because RBS\nlooks up a name from the innermost class or module:\n\n    module Types\n      class Array\n      end\n      class Tuple\n        def names: -> Array[String]\n      end\n    end\n\nThe output is invalid, or refers to a wrong class without any error.\n\nOutput `::Array[String]` in this case. Other names are still output without\n`::` to keep the output short.\n\n`show` is called recursively from many places, so a fiber-local variable is\nused to know where a name is output. It is set only in `dump_declarations`,\nso hovers and diagnostics do not change.",
+          "timestamp": "2026-12-31T16:29:07+09:00",
+          "tree_id": "5c1df9077792416dfbccdc83a0ff1b418904080a",
+          "url": "https://github.com/ruby/typeprof/commit/401eb2ac0f1bffd1aa9d7766ce40e240ac270eea"
+        },
+        "date": 1798702277560,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 3.62,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 2.98,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 22.14,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 56.77,
             "unit": "s"
           }
         ]
