@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798708663405,
+  "lastUpdate": 1798708663565,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -7329,6 +7329,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/25601b5309695fdcfcf5d2f625476a260d174970"
         },
         "date": 1798707611660,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "fde68ddfac89107cc8009405d392e5abf78a9728",
+          "message": "Fix outdated types in diagnostic messages (#560)\n\nThe message for this code was `undefined method: []#lenght`, though `@items`\nis `Array[String]`:\n\n    class Cart\n      def initialize\n        @items = []\n      end\n\n      def add(name)\n        @items << name\n      end\n\n      def size\n        @items.lenght # typo\n      end\n    end\n\n    Cart.new.add(\"apple\")\n\nThe message was built when `@items.lenght` was analyzed, and the array was\nstill empty then. Adding an element does not analyze the call again, because\nthe receiver is still the same array.\n\nBuild the message when it is output, because all types are known by then.\nThis also saves time, because messages are output only with `--show-errors`.",
+          "timestamp": "2026-12-31T18:15:41+09:00",
+          "tree_id": "8963f59cdda10b6292c1e4f5422699d2b3d2767d",
+          "url": "https://github.com/ruby/typeprof/commit/fde68ddfac89107cc8009405d392e5abf78a9728"
+        },
+        "date": 1798708663546,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
