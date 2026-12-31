@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798678668109,
+  "lastUpdate": 1798680203785,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -3299,6 +3299,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 62.93,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "1f572c39aefd837924524e1d4322422175ca3f14",
+          "message": "Fix undefined method for `alias` in `class << self` (#552)\n\n`User.lookup` was reported as an undefined method:\n\n    class User\n      class << self\n        def find = new\n        alias lookup find\n      end\n    end\n    User.lookup\n\n`alias` always defined an instance method, so `lookup` was missing in the\nsingleton methods. Define a singleton method in `class << self`, in the same\nway as `def` and `attr_reader`.",
+          "timestamp": "2026-12-31T10:21:25+09:00",
+          "tree_id": "403eb92e677268537c69705bc3b51bdfa0d2a723",
+          "url": "https://github.com/ruby/typeprof/commit/1f572c39aefd837924524e1d4322422175ca3f14"
+        },
+        "date": 1798680203291,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 3.61,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 2.96,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 20.88,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 46.36,
             "unit": "s"
           }
         ]
