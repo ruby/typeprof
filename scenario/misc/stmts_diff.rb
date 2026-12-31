@@ -16,5 +16,4 @@ foo
 ## assert: test.rb
 class Object
   def foo: -> nil
-  def foo: -> nil
 end
