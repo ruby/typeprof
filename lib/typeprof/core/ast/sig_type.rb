@@ -791,8 +791,10 @@ module TypeProf::Core
             end
             return true
           when Type::Instance
+            next unless ty.mod == genv.mod_ary
+            # Array[T] may have the expected length
             @types.each do |f_ty|
-              return false unless f_ty.typecheck(genv, changes, vtx, subst)
+              return false unless f_ty.typecheck(genv, changes, ty.args[0], subst)
             end
             return true
           end
