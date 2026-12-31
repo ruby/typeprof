@@ -406,7 +406,7 @@ module TypeProf::Core
             if ty.block.is_a?(Block)
               ty.block.next_boxes.each do |next_box|
                 unless rbs_blk.return_type.typecheck(genv, changes, next_box.a_ret, param_map0)
-                  next_box.wrong_return_type(rbs_blk.return_type.show, changes)
+                  next_box.wrong_return_type(rbs_blk.return_type, changes)
                 end
               end
             end
@@ -642,9 +642,8 @@ module TypeProf::Core
       return
     end
 
-    def wrong_return_type(f_ret_show, changes)
-      actual_ty = @a_ret.show
-      msg = "expected: #{ f_ret_show }; actual: #{ actual_ty }"
+    def wrong_return_type(f_ret, changes)
+      msg = -> { "expected: #{ f_ret.show }; actual: #{ @a_ret.show }" }
       changes.add_diagnostic(:ret_code_range, msg, @node)
     end
   end
@@ -847,7 +846,7 @@ module TypeProf::Core
         changes.add_edge(genv, f_ret, @ret)
         @ret_boxes.each do |ret_box|
           unless method_type.return_type.typecheck(genv, changes, ret_box.a_ret, param_map0)
-            ret_box.wrong_return_type(method_type.return_type.show, changes)
+            ret_box.wrong_return_type(method_type.return_type, changes)
           end
         end
       end
@@ -998,7 +997,7 @@ module TypeProf::Core
           unless @suppress_errors
             if error_count < 3
               meth = @node.mid_code_range ? :mid_code_range : :code_range
-              changes.add_diagnostic(meth, "undefined method: #{ orig_ty.show }##{ mid }")
+              changes.add_diagnostic(meth, -> { "undefined method: #{ orig_ty.show }##{ mid }" })
             end
           end
           error_count += 1

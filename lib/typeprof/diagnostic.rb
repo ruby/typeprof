@@ -11,7 +11,10 @@ module TypeProf
       @node = new_node
     end
 
-    attr_reader :node, :msg, :tags
+    attr_reader :node, :tags
+
+    # The types in a message may change after the diagnostic is created
+    def msg = @msg.is_a?(Proc) ? @msg.call : @msg
 
     def code_range
       @node.send(@meth)
@@ -24,7 +27,7 @@ module TypeProf
       json = {
         range: code_range.to_lsp,
         source: "TypeProf",
-        message: @msg,
+        message: msg,
       }
       json[:severity] = SEVERITY[severity]
       json[:tags] = @tags.map {|tag| TAG[tag] } if @tags
