@@ -155,7 +155,7 @@ module TypeProf::Core
       def no_keywords = false
 
       def mname_code_range(name)
-        idx = @args.index(name.to_sym)
+        idx = @args.index(name.to_s.delete_suffix("=").to_sym)
         node = @raw_node.arguments.arguments[idx].location
         @lenv.code_range_from_node(node)
       end
@@ -220,7 +220,7 @@ module TypeProf::Core
       def no_keywords = false
 
       def mname_code_range(name)
-        idx = @args.index(name.to_sym) # TODO: support string args
+        idx = @args.index(name.to_s.delete_suffix("=").to_sym) # TODO: support string args
         node = @raw_node.arguments.arguments[idx].location
         @lenv.code_range_from_node(node)
       end
