@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798678667923,
+  "lastUpdate": 1798678668109,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -6537,6 +6537,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/b8bae34c5a9f32e3158a0c301087e1d895fb4811"
         },
         "date": 1798640673693,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "cf86fb3b789fd72e5d83a3aff7c46e1721d27f26",
+          "message": "Fix a crash on go to definition of attribute writers (#551)\n\nGo to definition on `name` in `user.name = \"Alice\"` raised a TypeError\nwhen the method was defined by `attr_accessor` or `attr_writer`.\n\nTo find where to jump, `mname_code_range` looks up the method name in the\narguments of `attr_accessor`. A writer is called `:name=`, but the argument\nis `:name`, so the lookup returned nil. Remove the trailing `=` from the\nmethod name before the lookup.",
+          "timestamp": "2026-12-31T09:55:27+09:00",
+          "tree_id": "4d849472b4a7b5704113e8191f2f4f8c003a1e65",
+          "url": "https://github.com/ruby/typeprof/commit/cf86fb3b789fd72e5d83a3aff7c46e1721d27f26"
+        },
+        "date": 1798678668080,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
