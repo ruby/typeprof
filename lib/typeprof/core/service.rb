@@ -487,7 +487,7 @@ module TypeProf::Core
     end
 
     def format_mixins(mod, path)
-      { "include" => mod.included_modules, "extend" => mod.extended_modules }.flat_map do |keyword, mixins|
+      { "include" => mod.included_modules, "prepend" => mod.prepended_modules, "extend" => mod.extended_modules }.flat_map do |keyword, mixins|
         mixins.filter_map do |mixin_def, mixin|
           next unless mixin_def.is_a?(AST::ConstantReadNode) && mixin_def.lenv.path == path
           "#{ keyword } #{ mixin.show_cpath }#{ format_untyped_args(mixin) }"
@@ -495,11 +495,9 @@ module TypeProf::Core
       end
     end
 
-    def included_in_object?(mod)
-      @genv.each_included_module(@genv.mod_object) do |inc_mod|
-        return true if inc_mod == mod
-      end
-      false
+    def included_in_object?(mod, base_mod = @genv.mod_object)
+      mixins = base_mod.included_modules.values + base_mod.prepended_modules.values
+      mixins.any? {|mixin| mixin == mod || included_in_object?(mod, mixin) }
     end
 
     def superclass_source_is_toplevel?(const_node)
