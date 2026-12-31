@@ -386,7 +386,8 @@ module TypeProf::Core
         if @new_mid.is_a?(SymbolNode) && @old_mid.is_a?(SymbolNode)
           new_mid = @new_mid.lit
           old_mid = @old_mid.lit
-          box = @changes.add_method_alias_box(genv, @lenv.cref.cpath, false, new_mid, old_mid)
+          singleton = @lenv.cref.scope_level == :metaclass
+          box = @changes.add_method_alias_box(genv, @lenv.cref.cpath, singleton, new_mid, old_mid)
           box.ret
         else
           Source.new(genv.nil_type)
