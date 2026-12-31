@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798697838104,
+  "lastUpdate": 1798697838301,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -7065,6 +7065,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/24058e1c8c4a6ffcae99770be9daf3e0fda405bf"
         },
         "date": 1798694865299,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "44a10d76012451525f6cd44252bdeae5d9b38ba0",
+          "message": "Merge constants assigned in multiple files in the output (#557)\n\nA constant assigned in more than one file was printed once per file:\n\n    # terminal/plain.rb\n    class Terminal\n      COLUMNS = nil\n    end\n\n    # terminal/tty.rb\n    class Terminal\n      COLUMNS = `tput cols`.to_i\n    end\n\nThis happens when a library loads one of the files for each platform, or when\neach test file defines the constants it uses. RBS rejects a constant declared\ntwice, even in different files, and then none of the output can be loaded.\n\nPrint the declaration only in the first file that TypeProf analyzed, as for\nmethods defined in multiple files. The type does not change, because it was\nalready the union of the assignments in all files.",
+          "timestamp": "2026-12-31T15:15:00+09:00",
+          "tree_id": "59babd51f6434eff61c54db396b58661e429942a",
+          "url": "https://github.com/ruby/typeprof/commit/44a10d76012451525f6cd44252bdeae5d9b38ba0"
+        },
+        "date": 1798697838277,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
