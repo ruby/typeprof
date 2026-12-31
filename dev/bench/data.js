@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798702278518,
+  "lastUpdate": 1798707611506,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -3607,6 +3607,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "redmine",
             "value": 56.77,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "25601b5309695fdcfcf5d2f625476a260d174970",
+          "message": "Fix exponential time to show nested types (#559)\n\nThe output never finished for a small recursive descent parser, because each\nmethod returns an array that contains the result of the next one twice:\n\n    def parse_or\n      left = parse_and\n      left = [left, \"||\", parse_and] while accept(\"||\")\n      left\n    end\n\n`Vertex#show` showed the same vertex again for each place it appeared in.\n\nReuse the results during a call. The result for a recursive type depended on\nwhere `show` started, because it stopped at the first vertex that appeared\nagain. Such a result cannot be reused, so types that contain each other are\nnow always `untyped` in each other, though this shows less of them.",
+          "timestamp": "2026-12-31T17:57:50+09:00",
+          "tree_id": "0bac3f89f238ef53137e58a71c4f5cdb3ec867eb",
+          "url": "https://github.com/ruby/typeprof/commit/25601b5309695fdcfcf5d2f625476a260d174970"
+        },
+        "date": 1798707610788,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 3.86,
+            "unit": "s"
+          },
+          {
+            "name": "optcarrot",
+            "value": 3.05,
+            "unit": "s"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 24.5,
+            "unit": "s"
+          },
+          {
+            "name": "redmine",
+            "value": 61.58,
             "unit": "s"
           }
         ]
