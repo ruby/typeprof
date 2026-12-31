@@ -559,7 +559,13 @@ module TypeProf::Core
     end
 
     def show_cpath
-      @cpath.empty? ? "Object" : @cpath.join("::" )
+      cpath = @cpath.empty? ? [:Object] : @cpath
+      # RBS looks up the first name of a path from the innermost class or module
+      shadowed = Fiber[:show_scopes]&.any? do |mod|
+        # The inner modules of Object are the top-level ones
+        !mod.cpath.empty? && mod.inner_modules[cpath.first]&.exist?
+      end
+      "#{ "::" if shadowed }#{ cpath.join("::") }"
     end
 
     def pretty_print(q)
