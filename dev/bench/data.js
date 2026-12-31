@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798684764219,
+  "lastUpdate": 1798684764942,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -6889,6 +6889,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/8534edd145c24aebb2118e527e75ac17676a3aca"
         },
         "date": 1798682777959,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "3ddf7b7f22887f5f908ab70ab7f442ea9f620f86",
+          "message": "Support `prepend` in Ruby code (#555)\n\n`prepend` was supported only in RBS, so `C.new.hello` was reported as an\nundefined method:\n\n    module M\n      def hello = :module\n    end\n    class C\n      prepend M\n    end\n    C.new.hello\n\nHandle it in the same way as `include`. Unlike `include`, the order matters,\nbecause only the first method found is used.\n\nA module prepended to `Kernel` needs `: BasicObject` in the output. Without\nit, RBS assumes `Object`, which is circular because `Object` includes\n`Kernel`.\n\n`super` in a prepended module and `prepend` in `class << self` are not\nsupported yet.",
+          "timestamp": "2026-12-31T11:36:36+09:00",
+          "tree_id": "ad1a7d2938fa7931fc0ba585def5a673f98bc601",
+          "url": "https://github.com/ruby/typeprof/commit/3ddf7b7f22887f5f908ab70ab7f442ea9f620f86"
+        },
+        "date": 1798684764906,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
