@@ -326,7 +326,7 @@ module TypeProf::Core
         @narrowings ||= begin
           args = @positional_args
           case @mid
-          when :is_a?
+          when :is_a?, :kind_of?
             if @recv.is_a?(LocalVariableReadNode) && args && args.size == 1
               [
                 Narrowing.new({ @recv.var => Narrowing::IsAConstraint.new(args[0], false) }),
