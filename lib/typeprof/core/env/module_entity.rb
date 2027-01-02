@@ -477,8 +477,10 @@ module TypeProf::Core
       end
 
       if any_updated
-        # Restore the order of `prepend`, because modules may be resolved in a different order
+        # Restore the order of mixins, because modules may be resolved in a different order
+        @included_modules = @included_modules.slice(*@include_decls, *@include_defs)
         @prepended_modules = @prepended_modules.slice(*@prepend_decls, *@prepend_defs)
+        @extended_modules = @extended_modules.slice(*@extend_decls, *@extend_defs)
         @subclass_checks.each do |mcall_box|
           genv.add_run(mcall_box)
         end
