@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798862168210,
+  "lastUpdate": 1798862168397,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -7505,6 +7505,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/0d84fdaa2992b668843c480ebca4eb32f13bce39"
         },
         "date": 1798861181247,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "de38de140c5f41a21c51f295b4242f8c246046d6",
+          "message": "Fix SystemStackError on type check of recursive type aliases (#562)\n\nBuilding a nested array in a loop and passing it to a recursive type\nalias raised a SystemStackError:\n\n    # type context = [context, String] | nil\n    context = nil\n    names.each { |name| context = [context, name] }\n    resolve(context)\n\nTypeProf infers one type for all assignments to the variable `context`.\nThe type contains itself, so its type check never ended.\n\nAssume a match when the check comes back to the same alias and vertex.\nThe other elements are still checked.",
+          "timestamp": "2027-01-02T12:53:52+09:00",
+          "tree_id": "9d7afd4ac2725961647c2a630cb0352b7d32887e",
+          "url": "https://github.com/ruby/typeprof/commit/de38de140c5f41a21c51f295b4242f8c246046d6"
+        },
+        "date": 1798862168369,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
