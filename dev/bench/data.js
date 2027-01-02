@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798906731890,
+  "lastUpdate": 1798906732141,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -7857,6 +7857,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/1f5a6e9df545f12778e4ba54f5c82b9f66b013b3"
         },
         "date": 1798875228967,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "01e5d7c10da811978024727dd06203f080aa1309",
+          "message": "Fix the order of `include` and `extend` (#566)\n\nIf modules define the same method or constant, Ruby gives priority to the\nlast `include`. TypeProf searched from the first one, so `LEVEL` here was\ninferred as `Caching::LEVEL`:\n\n    class Client\n      include Caching\n      include Logging\n      def level = LEVEL\n    end\n\nThe output RBS could also give priority to a different module from Ruby.\n`include A, B` gives priority to `A`, but it was output as `include A` and\n`include B`. Separate lines were output in the order the modules were\nresolved, which depends on the order of files.\n\nUse the same order as `prepend`.",
+          "timestamp": "2027-01-03T01:16:11+09:00",
+          "tree_id": "e017078758a3c855e4e8a944a81e73c92061dcae",
+          "url": "https://github.com/ruby/typeprof/commit/01e5d7c10da811978024727dd06203f080aa1309"
+        },
+        "date": 1798906732102,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
