@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798875228815,
+  "lastUpdate": 1798875228995,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -7769,6 +7769,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/6e160c7dd2c0bceeeea961ae13a5d85f1b35007b"
         },
         "date": 1798873661471,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "1f5a6e9df545f12778e4ba54f5c82b9f66b013b3",
+          "message": "Narrow types by `kind_of?` (#565)\n\n`kind_of?` is the same method as `is_a?`, but only `is_a?` narrowed the\ntype of a variable. In the following code, `join` was reported as undefined\nfor String, and the type of the expression included the array:\n\n    # value: String | [String, String]\n    value.kind_of?(Array) ? value.join(\", \") : value",
+          "timestamp": "2027-01-02T16:31:41+09:00",
+          "tree_id": "a2a3a7a7ff431bc94b73f3fbe9c7aa43fcd02078",
+          "url": "https://github.com/ruby/typeprof/commit/1f5a6e9df545f12778e4ba54f5c82b9f66b013b3"
+        },
+        "date": 1798875228967,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
