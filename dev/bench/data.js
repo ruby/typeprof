@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798861181100,
+  "lastUpdate": 1798861181268,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -7417,6 +7417,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/fde68ddfac89107cc8009405d392e5abf78a9728"
         },
         "date": 1798708663546,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "0d84fdaa2992b668843c480ebca4eb32f13bce39",
+          "message": "Fix type check of non-tuple values for tuple types (#561)\n\nWhen the expected type is a tuple such as `[Integer, Integer]`, a value\nthat is not a tuple was itself compared with each element type. So `100`\nwas accepted, and `Array[Integer]` was reported.\n\nIt also raised a SystemStackError when `nil` was passed to a recursive\ntype alias such as `type context = [context, String] | nil`, because\n`nil` was compared with `context` again.\n\nThe length of `Array[T]` is unknown, so accept any length. Otherwise,\ncorrect code such as `size.split(\"x\").map { |s| Integer(s) }` would be\nreported.",
+          "timestamp": "2027-01-02T12:37:36+09:00",
+          "tree_id": "f343500550c6a6e27b69007a9a427d0c1fab53a5",
+          "url": "https://github.com/ruby/typeprof/commit/0d84fdaa2992b668843c480ebca4eb32f13bce39"
+        },
+        "date": 1798861181247,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
