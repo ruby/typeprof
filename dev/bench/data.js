@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798873661338,
+  "lastUpdate": 1798873661498,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -7681,6 +7681,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/491470e2acec683832e56122471c97b7b8992e89"
         },
         "date": 1798869200603,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "6e160c7dd2c0bceeeea961ae13a5d85f1b35007b",
+          "message": "Fix `is_a?` narrowing of variables assigned literals (#564)\n\n`String` remained in the type of `paths` after this code:\n\n    paths = with_test ? [\"lib\", \"test\"] : \"lib\"\n    paths = [paths] if paths.is_a?(String)\n\nA literal already has its type when `IsAFilter` is created, so `add_edge`\nruns the filter immediately. `@neg` was not set yet at that point, and the\nfilter accepted all types. Set `@neg` first.\n\n`when Const` and `in Const => var` had the same problem.",
+          "timestamp": "2027-01-02T16:05:36+09:00",
+          "tree_id": "1e980a02fb92d695424c9d8257faa4b57f1ae893",
+          "url": "https://github.com/ruby/typeprof/commit/6e160c7dd2c0bceeeea961ae13a5d85f1b35007b"
+        },
+        "date": 1798873661471,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
