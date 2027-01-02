@@ -20,7 +20,8 @@ module TypeProf::Core
 
       def define0(genv)
         mod = genv.resolve_cpath(@lenv.cref.cpath)
-        @args.each do |arg|
+        # `include A, B` is equivalent to `include B; include A`
+        @args.reverse_each do |arg|
           arg.define(genv)
           if arg.static_ret
             arg.static_ret.followers << mod
@@ -113,7 +114,8 @@ module TypeProf::Core
 
       def define0(genv)
         mod = genv.resolve_cpath(@lenv.cref.cpath)
-        @args.each do |arg|
+        # `extend A, B` is equivalent to `extend B; extend A`
+        @args.reverse_each do |arg|
           arg.define(genv)
           if arg.static_ret
             arg.static_ret.followers << mod

@@ -97,7 +97,7 @@ module TypeProf::Core
     end
 
     def each_included_module(mod, &blk)
-      mod.included_modules.each do |_inc_decl, inc_mod|
+      mod.included_modules.reverse_each do |_inc_decl, inc_mod|
         yield inc_mod, false
         each_included_module(inc_mod, &blk)
       end
@@ -106,7 +106,7 @@ module TypeProf::Core
     def each_extended_module(mod, &blk)
       # An extended module contributes its instance methods (singleton = false)
       # as the receiver's singleton methods.
-      mod.extended_modules.each do |_ext_decl, ext_mod|
+      mod.extended_modules.reverse_each do |_ext_decl, ext_mod|
         yield ext_mod, false
         each_included_module(ext_mod, &blk)
       end

@@ -1175,7 +1175,7 @@ module TypeProf::Core
       end
 
       alias_limit = 0
-      ty.mod.included_modules.each do |inc_decl, inc_mod|
+      ty.mod.included_modules.reverse_each do |inc_decl, inc_mod|
         if inc_decl.is_a?(AST::SigIncludeNode) && inc_mod.type_params
           inc_ty = genv.get_instance_type(inc_mod, inc_decl.args, changes, base_ty_env, ty)
         else
@@ -1206,7 +1206,7 @@ module TypeProf::Core
       alias_limit = 0
       # An extended module's instance methods are resolved as the receiver's
       # singleton methods, so look them up with singleton = false.
-      ty.mod.extended_modules.each do |ext_decl, ext_mod|
+      ty.mod.extended_modules.reverse_each do |ext_decl, ext_mod|
         if ext_decl.is_a?(AST::SigExtendNode) && ext_mod.type_params
           ext_ty = genv.get_instance_type(ext_mod, ext_decl.args, changes, base_ty_env, ty)
         else

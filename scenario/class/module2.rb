@@ -29,7 +29,7 @@ C.new.foo(:test)
 
 ## assert
 module M1
-  def foo: (:test) -> nil
+  def foo: (untyped) -> nil
 end
 module M2
   include M1
