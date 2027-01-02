@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798869200471,
+  "lastUpdate": 1798869200629,
   "repoUrl": "https://github.com/ruby/typeprof",
   "entries": {
     "Analysis time": [
@@ -7593,6 +7593,50 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ruby/typeprof/commit/de38de140c5f41a21c51f295b4242f8c246046d6"
         },
         "date": 1798862168369,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "typeprof",
+            "value": 82.81,
+            "unit": "%"
+          },
+          {
+            "name": "optcarrot",
+            "value": 88.19,
+            "unit": "%"
+          },
+          {
+            "name": "rubygems.org",
+            "value": 36.49,
+            "unit": "%"
+          },
+          {
+            "name": "redmine",
+            "value": 47.83,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "sinsoku.listy@gmail.com",
+            "name": "Takumi Shotoku",
+            "username": "sinsoku"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "491470e2acec683832e56122471c97b7b8992e89",
+          "message": "Do not output methods and constants declared in the core RBS (#563)\n\nRuby code can redefine a method that the core RBS declares:\n\n    module Kernel\n      alias original_require require\n\n      def require(path)\n        original_require(path)\n      end\n    end\n\nTypeProf generated invalid RBS for this code, because the output had\n`def require: (String) -> bool`. RBS does not allow a method to be declared\ntwice, even in a reopened module.\n\nSkip such methods in the output. Constants such as `RUBY_ENGINE` and the\ndeclarations in the RBS collection had the same problem.",
+          "timestamp": "2027-01-02T14:51:19+09:00",
+          "tree_id": "c3bfeb7d217e25aa22b16e68acd314a5c2f04beb",
+          "url": "https://github.com/ruby/typeprof/commit/491470e2acec683832e56122471c97b7b8992e89"
+        },
+        "date": 1798869200603,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
