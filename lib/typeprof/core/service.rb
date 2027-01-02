@@ -587,6 +587,7 @@ module TypeProf::Core
               # RBS cannot declare a constant with the same name as a class or module
               next unless @genv.resolve_cpath(node.static_cpath).module_defs.empty?
               cdef = @genv.resolve_const(node.static_cpath)
+              next if cdef.decls.to_a.any? {|decl| core_rbs?(decl) }
               # Use the assigned value for a single write so a same-named class
               # or module declared in RBS is not mixed in; union the types otherwise.
               if cdef.defs.size > 1
@@ -622,6 +623,10 @@ module TypeProf::Core
         else
           if event == :enter
             node.boxes(:mdef) do |mdef|
+              # RBS does not allow a method to be declared again, even in a reopened class
+              me = @genv.resolve_method(mdef.cpath, mdef.singleton, mdef.mid)
+              next if me.decls.to_a.any? {|mdecl| core_rbs?(mdecl.node) } ||
+                      me.aliases.each_key.any? {|box| core_rbs?(box.node) }
               mdefs = sorted_method_defs(mdef.cpath, mdef.singleton, mdef.mid)
               next unless mdefs.first == mdef
               if stack.empty?
@@ -645,6 +650,9 @@ module TypeProf::Core
     ensure
       Fiber[:show_scopes] = nil
     end
+
+    # The core RBS and the RBS collection are loaded without a path.
+    def core_rbs?(node) = !node.lenv.path
 
     def sorted_method_defs(cpath, singleton, mid)
       mdefs = @genv.resolve_method(cpath, singleton, mid).defs.to_a
