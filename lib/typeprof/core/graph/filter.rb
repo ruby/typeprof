@@ -43,8 +43,8 @@ module TypeProf::Core
       @const_read = const_read
       @const_read.followers << self
       @next_vtx = Vertex.new(node)
-      prev_vtx.add_edge(genv, self)
       @neg = neg
+      prev_vtx.add_edge(genv, self)
     end
 
     attr_reader :next_vtx
